@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORIA — Annuaire des 13 Départements &amp; Équipes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a038fba949febd35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A2B4B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#1A2B4B',
+        'accent': '#EB8334',
+        'on-accent': '#1A2B4B',
+        'accent-container': '#FFEDE4',
+        'on-accent-container': '#512400',
+        'peach': '#F8CBAB',
+        'on-peach': '#1A2B4B',
+        'secondary': '#1A78D2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FF',
+        'on-secondary-container': '#00315E',
+        'surface': '#F5F7FA',
+        'on-surface': '#202938',
+        'on-surface-variant': '#4E5E81',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F0F4FA',
+        'surface-container-high': '#E4E8F0',
+        'outline': '#C5C6CF',
+        'outline-variant': '#E1E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'quote': ['"Lora"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'quote-lg': ['18px', { lineHeight: '28px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Lora:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <!-- En-tête Communauté & Équipes -->
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <h1 class="font-headline text-headline-md text-on-primary">Communauté &amp; Équipes</h1>
+      <button id="open-team-modal" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-accent text-on-accent font-title text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+        <span>Créer équipe</span>
+      </button>
+    </header>
+
+    <!-- Onglets principaux -->
+    <div role="tablist" aria-label="Espaces communautaires" class="bg-surface-container border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+      <button role="tab" id="tab-annuaire" aria-selected="true" class="flex-1 py-2 rounded-md bg-primary text-on-primary font-title text-label-lg">
+        13 Départements
+      </button>
+      <button role="tab" id="tab-equipes" aria-selected="false" class="flex-1 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low font-title text-label-lg">
+        Équipes &amp; Projets
+      </button>
+    </div>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- PANEL 1 : Annuaire des 13 Départements (navigation en 3 étapes) -->
+      <section id="panel-annuaire" class="flex flex-col gap-gutter-md">
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[18px]" aria-hidden="true">search</span>
+          <input id="dept-search" type="search" placeholder="Rechercher un département..." class="w-full rounded-full border border-outline-variant bg-surface-container pl-9 pr-gutter-md py-2 text-body-sm text-on-surface">
+        </div>
+
+        <!-- Fil d'Ariane 3 étapes -->
+        <div id="dir-breadcrumb" class="flex items-center gap-1 text-body-sm text-primary font-medium">
+          <span>Étape 1 : Choisir un département (13)</span>
+        </div>
+
+        <div id="dir-content" class="flex flex-col gap-gutter-sm">
+          <!-- Injecté par JS -->
+        </div>
+      </section>
+
+      <!-- PANEL 2 : Équipes & Réalisations (Portfolios) -->
+      <section id="panel-equipes" class="hidden flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-lg bg-secondary-container text-on-secondary-container text-body-sm">
+          Chaque équipe compte <strong>3 à 5 membres</strong> aux rôles complémentaires et doit présenter au moins une <strong>réalisation concrète vérifiable</strong>.
+        </div>
+
+        <div id="teams-list" class="flex flex-col gap-gutter-md">
+          <!-- Injecté par JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation inférieure Mobile -->
+    <nav aria-label="Navigation mobile" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-around z-30">
+      <a href="../tableau-de-bord-etudiant/TableauDeBordEtudiant.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span>Accueil</span>
+      </a>
+      <a href="../espace-revision-quiz/EspaceRevisionQuiz.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">quiz</span>
+        <span>Quiz</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">groups</span>
+        <span>Communauté</span>
+      </a>
+      <a href="../portail-orientation/PortailOrientation.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">explore</span>
+        <span>Portail</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Modal Création d'Équipe (Condition bloquante : 1 réalisation concrète obligatoire) -->
+  <div id="team-modal" class="hidden fixed inset-0 z-50 bg-primary/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="team-modal-title">
+    <form id="team-form" class="bg-surface-container text-on-surface rounded-xl max-w-md w-full p-gutter-lg shadow-xl border border-outline-variant max-h-[90vh] overflow-y-auto flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h2 id="team-modal-title" class="font-headline text-headline-md text-primary">Créer un compte Équipe</h2>
+        <button id="close-team-modal" type="button" aria-label="Fermer" class="w-8 h-8 rounded-full bg-surface-container-low text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <label class="flex flex-col gap-1">
+        <span class="text-label-sm text-primary font-medium">Nom de l&#39;équipe *</span>
+        <input id="t-name" type="text" required placeholder="Ex. Douala Digital Labs" class="rounded-md border border-outline-variant px-3 py-2 text-body-sm">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-label-sm text-primary font-medium">Membres (3 à 5 étudiants avec rôles) *</span>
+        <input id="t-members" type="text" required placeholder="Ex. Tchamba (Dev), Aïcha (Design), Kevin (Com)" class="rounded-md border border-outline-variant px-3 py-2 text-body-sm">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-label-sm text-primary font-medium">Titre de la réalisation concrète obligatoire *</span>
+        <input id="t-project" type="text" required placeholder="Ex. Application de gestion de campus" class="rounded-md border border-outline-variant px-3 py-2 text-body-sm">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-label-sm text-primary font-medium">Preuve vérifiable (URL site déployé, GitHub, démo) *</span>
+        <input id="t-proof" type="url" required placeholder="https://github.com/equipe/projet" class="rounded-md border border-outline-variant px-3 py-2 text-body-sm">
+      </label>
+      <label class="flex items-start gap-2 text-body-sm text-on-surface-variant">
+        <input id="t-antifake" type="checkbox" required class="mt-0.5 rounded text-primary">
+        <span>Je certifie que ce projet est une réalisation authentique de l&#39;équipe (contrôle anti-fictif).</span>
+      </label>
+      <button type="submit" class="mt-gutter-xs w-full py-2.5 rounded-full bg-accent text-on-accent font-title text-label-lg">
+        Publier le portfolio d&#39;équipe
+      </button>
+    </form>
+  </div>
+
+  <script data-stitch-original-script="42ccfceb3f5ba25e===../../images/team_oria_collab.jpg">
+    (function () {
+      const storage = {
+        get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
+        set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      };
+
+      const DEPARTMENTS = [
+        { code: "Teco", nom: "Techniques Commerciales", membres: "2 400", filieres: ["MMI 1", "MMI 2", "MMI 3", "Teco 1", "Teco 2", "CNV 2"] },
+        { code: "GLT", nom: "Génie Logistique & Transport", membres: "2 100", filieres: ["GLT 1", "GLT 2", "GLT 3"] },
+        { code: "GI", nom: "Génie Informatique", membres: "1 950", filieres: ["Génie Logiciel 1", "Génie Logiciel 2", "Réseaux & Télécoms 2"] },
+        { code: "GEII", nom: "Génie Électrique & Info. Ind.", membres: "1 620", filieres: ["GEII 1", "GEII 2", "GEII 3"] },
+        { code: "GM", nom: "Génie Mécanique", membres: "1 400", filieres: ["GM 1", "GM 2"] },
+        { code: "GMP", nom: "Génie Mécanique & Productique", membres: "1 180", filieres: ["GMP 1", "GMP 2"] },
+        { code: "GTE", nom: "Génie Thermique & Énergie", membres: "980", filieres: ["GTE 1", "GTE 2"] },
+        { code: "GC", nom: "Génie Civil", membres: "1 750", filieres: ["GC 1", "GC 2", "GC 3"] },
+        { code: "GIM", nom: "Génie Industriel & Maintenance", membres: "1 100", filieres: ["GIM 1", "GIM 2"] },
+        { code: "GAPO", nom: "Gestion Appliquée aux PME/PMI", membres: "1 250", filieres: ["GAPO 1", "GAPO 2"] },
+        { code: "GCF", nom: "Gestion Comptable & Financière", membres: "1 890", filieres: ["GCF 1", "GCF 2", "GCF 3"] },
+        { code: "GRH", nom: "Gestion des Ressources Humaines", membres: "1 310", filieres: ["GRH 1", "GRH 2"] },
+        { code: "OGA", nom: "Organisation & Gestion Admin.", membres: "940", filieres: ["OGA 1", "OGA 2"] }
+      ];
+
+      const STUDENTS = [
+        { id: "s1", nom: "Tchamba Ngassa", role: "Dév. Web & UI" },
+        { id: "s2", nom: "Aïcha Bello", role: "Infographie & Design" },
+        { id: "s3", nom: "Kevin Fotso", role: "Communication Digitale" },
+        { id: "s4", nom: "Nadine Kamga", role: "Gestion de projet" }
+      ];
+
+      let dirStep = 1;
+      let selectedDept = null;
+      let selectedFiliere = null;
+      let deptQuery = "";
+      let invited = storage.get("oria_invited", {});
+
+      function renderDirectory() {
+        const bc = document.getElementById("dir-breadcrumb");
+        const content = document.getElementById("dir-content");
+
+        if (dirStep === 1) {
+          bc.innerHTML = `<span>Étape 1 : Sélectionner un département (13)</span>`;
+          const list = DEPARTMENTS.filter(d =>
+            !deptQuery || d.code.toLowerCase().includes(deptQuery) || d.nom.toLowerCase().includes(deptQuery)
+          );
+          content.innerHTML = list.map(d => `
+            <button type="button" data-dept="${d.code}" class="dept-btn w-full bg-surface-container border border-outline-variant rounded-lg p-gutter-md hover:border-secondary flex items-center justify-between gap-gutter-md text-left">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center font-title text-label-lg shrink-0">${d.code}</div>
+                <div>
+                  <div class="font-title text-title-md text-primary">${d.nom}</div>
+                  <div class="text-body-sm text-on-surface-variant">${d.membres} étudiants • ${d.filieres.length} niveaux</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </button>
+          `).join("");
+          content.querySelectorAll(".dept-btn").forEach(b => {
+            b.addEventListener("click", () => {
+              selectedDept = DEPARTMENTS.find(x => x.code === b.dataset.dept);
+              dirStep = 2;
+              renderDirectory();
+            });
+          });
+        } else if (dirStep === 2) {
+          bc.innerHTML = `<button type="button" id="back-step1" class="underline">13 Départements</button> <span>›</span> <span>${selectedDept.code} — Choisir filière &amp; niveau</span>`;
+          document.getElementById("back-step1").addEventListener("click", () => { dirStep = 1; renderDirectory(); });
+          content.innerHTML = selectedDept.filieres.map(f => `
+            <button type="button" data-filiere="${f}" class="fil-btn w-full bg-surface-container border border-outline-variant rounded-lg p-gutter-md hover:border-secondary flex items-center justify-between text-left">
+              <span class="font-title text-title-md text-primary">${f}</span>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </button>
+          `).join("");
+          content.querySelectorAll(".fil-btn").forEach(b => {
+            b.addEventListener("click", () => {
+              selectedFiliere = b.dataset.filiere;
+              dirStep = 3;
+              renderDirectory();
+            });
+          });
+        } else {
+          bc.innerHTML = `<button type="button" id="back-step1" class="underline">Départements</button> <span>›</span> <button type="button" id="back-step2" class="underline">${selectedDept.code}</button> <span>›</span> <span>${selectedFiliere}</span>`;
+          document.getElementById("back-step1").addEventListener("click", () => { dirStep = 1; renderDirectory(); });
+          document.getElementById("back-step2").addEventListener("click", () => { dirStep = 2; renderDirectory(); });
+          content.innerHTML = STUDENTS.map(st => {
+            const isInv = !!invited[st.id];
+            return `
+              <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <div class="font-title text-title-md text-primary">${st.nom}</div>
+                  <div class="text-body-sm text-on-surface-variant">${selectedFiliere} • ${st.role}</div>
+                </div>
+                <button type="button" data-inv="${st.id}" class="inv-btn px-3 py-1.5 rounded-full ${isInv ? "bg-success-container text-on-success-container" : "bg-secondary text-on-secondary"} font-title text-label-sm">
+                  ${isInv ? "Invitation envoyée" : "Inviter"}
+                </button>
+              </div>
+            `;
+          }).join("");
+          content.querySelectorAll(".inv-btn").forEach(b => {
+            b.addEventListener("click", () => {
+              invited[b.dataset.inv] = true;
+              storage.set("oria_invited", invited);
+              renderDirectory();
+            });
+          });
+        }
+      }
+
+      document.getElementById("dept-search").addEventListener("input", (e) => {
+        deptQuery = e.target.value.trim().toLowerCase();
+        dirStep = 1;
+        renderDirectory();
+      });
+
+      // --- Équipes & Réalisations ---
+      let TEAMS = storage.get("oria_teams", [
+        {
+          nom: "Team ORIA Tech",
+          depts: "Teco (MMI) • GI",
+          membres: "Tchamba (Dev), Aïcha (Design), Kevin (Com), Nadine (Gestion)",
+          projet: "ORIA AI Assistant & Portail Campus",
+          preuve: "https://github.com/iut-douala/oria-tech",
+          verifie: true
+        },
+        {
+          nom: "LogiPort Douala",
+          depts: "GLT • GCF",
+          membres: "Samuel (Logistique), Mireille (Finance), Boris (Data)",
+          projet: "Simulateur de dédouanement CEMAC",
+          preuve: "https://logiport-iut.cm/demo",
+          verifie: true
+        }
+      ]);
+
+      function renderTeams() {
+        document.getElementById("teams-list").innerHTML = TEAMS.map(t => `
+          <article class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden shadow-sm flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGQ32gxxdPIfiTx6lrPwjAeWlJk5YrB6RYn3UUP1Gmg3BlWWzI5NpNGK8yju8aIUV428gAXN_mB-EsmtrGnsq2RIJpXXVnGJqsJoI_a7JLGpoFo_dTRgIPNWNcWHVJ8JcF-qedZKy5j_W02qV9uctMEKJIhsBqmbESJMcl9pYe32B5IBC4HcIXPFJO3byk7jf9uPf1FP6NpgR6aEB-tIjMfm7d1g38ShMLC6mWNcc04rMcJELPmEQLpNY" alt="Équipe ${t.nom}" class="w-full h-36 object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-title-md text-primary">${t.nom}</h3>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full ${t.verifie ? "bg-success-container text-on-success-container" : "bg-warning-container text-on-warning-container"} text-label-sm font-medium">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">${t.verifie ? "verified" : "schedule"}</span>
+                  <span>${t.verifie ? "Réalisation validée" : "En validation"}</span>
+                </span>
+              </div>
+              <p class="text-body-sm text-secondary font-medium">${t.depts}</p>
+              <p class="text-body-sm text-on-surface"><strong>Projet :</strong> ${t.projet}</p>
+              <p class="text-body-sm text-on-surface-variant"><strong>Membres :</strong> ${t.membres}</p>
+              <a href="${t.preuve}" target="_blank" rel="noopener" class="text-label-sm text-secondary underline mt-1">Voir la preuve vérifiable</a>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      // Tabs
+      const tabAnn = document.getElementById("tab-annuaire");
+      const tabEq = document.getElementById("tab-equipes");
+      const panAnn = document.getElementById("panel-annuaire");
+      const panEq = document.getElementById("panel-equipes");
+
+      tabAnn.addEventListener("click", () => {
+        tabAnn.className = "flex-1 py-2 rounded-md bg-primary text-on-primary font-title text-label-lg";
+        tabEq.className = "flex-1 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low font-title text-label-lg";
+        panAnn.classList.remove("hidden");
+        panEq.classList.add("hidden");
+        panEq.classList.remove("flex");
+      });
+
+      tabEq.addEventListener("click", () => {
+        tabEq.className = "flex-1 py-2 rounded-md bg-primary text-on-primary font-title text-label-lg";
+        tabAnn.className = "flex-1 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low font-title text-label-lg";
+        panAnn.classList.add("hidden");
+        panEq.classList.remove("hidden");
+        panEq.classList.add("flex");
+      });
+
+      // Modal Équipe
+      const teamModal = document.getElementById("team-modal");
+      document.getElementById("open-team-modal").addEventListener("click", () => teamModal.classList.remove("hidden"));
+      document.getElementById("close-team-modal").addEventListener("click", () => teamModal.classList.add("hidden"));
+      document.getElementById("team-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        TEAMS.unshift({
+          nom: document.getElementById("t-name").value,
+          depts: "Interdisciplinaire IUT",
+          membres: document.getElementById("t-members").value,
+          projet: document.getElementById("t-project").value,
+          preuve: document.getElementById("t-proof").value,
+          verifie: false
+        });
+        storage.set("oria_teams", TEAMS);
+        renderTeams();
+        teamModal.classList.add("hidden");
+        tabEq.click();
+        e.target.reset();
+      });
+
+      renderDirectory();
+      renderTeams();
+    })();
+  </script>
+
+
+</body></html>

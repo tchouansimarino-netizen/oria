@@ -1,0 +1,842 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORIA — Portail d&#39;Orientation IUT de Douala</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a038fba949febd35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A2B4B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#1A2B4B',
+        'accent': '#EB8334',
+        'on-accent': '#1A2B4B',
+        'accent-container': '#FFEDE4',
+        'on-accent-container': '#512400',
+        'peach': '#F8CBAB',
+        'on-peach': '#1A2B4B',
+        'secondary': '#1A78D2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FF',
+        'on-secondary-container': '#00315E',
+        'surface': '#F5F7FA',
+        'on-surface': '#202938',
+        'on-surface-variant': '#4E5E81',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F0F4FA',
+        'surface-container-high': '#E4E8F0',
+        'outline': '#C5C6CF',
+        'outline-variant': '#E1E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'quote': ['"Lora"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'quote-lg': ['18px', { lineHeight: '28px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Lora:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header Institutionnel ORIA IUT -->
+    <header class="sticky top-0 z-30 bg-primary text-on-primary border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#accueil" class="flex items-center gap-gutter-md">
+          <!-- Symbole Losange ORIA Officiel -->
+          <svg width="38" height="38" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect x="22" y="2" width="28" height="28" rx="4" transform="rotate(45 22 2)" fill="#1A2B4B" stroke="#EB8334" stroke-width="2.5"></rect>
+            <rect x="22" y="7.5" width="20.5" height="20.5" rx="2" transform="rotate(45 22 7.5)" stroke="#F8CBAB" stroke-width="1.5" stroke-dasharray="3 2"></rect>
+            <circle cx="22" cy="22" r="6.5" stroke="#FFFFFF" stroke-width="3"></circle>
+          </svg>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-display text-headline-md text-on-primary tracking-tight">ORIA</span>
+            <span class="px-2 py-0.5 rounded-sm bg-accent text-on-accent font-title text-label-sm font-bold">IUT</span>
+          </div>
+          <span class="hidden xl:inline-block border-l border-on-primary/30 pl-gutter-md text-body-sm text-on-primary/80 whitespace-nowrap">
+            IUT de Douala
+          </span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-xs lg:gap-gutter-sm">
+          <a href="#accueil" aria-current="page" class="px-3 py-1.5 rounded-full bg-secondary text-on-secondary font-title text-label-sm lg:text-label-lg whitespace-nowrap">Portail</a>
+          <a href="#formations" class="px-3 py-1.5 rounded-full text-on-primary/90 hover:bg-surface-container/10 font-title text-label-sm lg:text-label-lg whitespace-nowrap transition-colors duration-state-change">Formations</a>
+          <a href="../tableau-de-bord-etudiant-desktop/TableauDeBordEtudiantDesktop.html" class="px-3 py-1.5 rounded-full text-on-primary/90 hover:bg-surface-container/10 font-title text-label-sm lg:text-label-lg whitespace-nowrap transition-colors duration-state-change">Tableau de bord</a>
+          <a href="../espace-revision-quiz/EspaceRevisionQuiz.html" class="px-3 py-1.5 rounded-full text-on-primary/90 hover:bg-surface-container/10 font-title text-label-sm lg:text-label-lg whitespace-nowrap transition-colors duration-state-change">Quiz &amp; IA</a>
+          <a href="../annuaire-departements-equipes/AnnuaireDepartementsEquipes.html" class="px-3 py-1.5 rounded-full text-on-primary/90 hover:bg-surface-container/10 font-title text-label-sm lg:text-label-lg whitespace-nowrap transition-colors duration-state-change">Communauté</a>
+          <a href="../paiement-quitus-desktop/PaiementQuitusDesktop.html" class="px-3 py-1.5 rounded-full text-on-primary/90 hover:bg-surface-container/10 font-title text-label-sm lg:text-label-lg whitespace-nowrap transition-colors duration-state-change">Quitus</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span id="role-badge" class="hidden xl:inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container/15 text-on-primary text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+            <span id="active-role-label">Futur bachelier</span>
+          </span>
+          <button id="open-role-modal-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container text-primary font-title hover:bg-peach transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Connexion</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Bannière Principale (Hero) -->
+      <section id="accueil" class="relative bg-primary text-on-primary overflow-hidden">
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDv6Nz61ECdijLRwT1lrff9ApLKWanJudj3RoZPFXPkDO3YeNKJ5G_hP6fev4FwdHlMQZ0uL4_0I_eJqkZWOJCUidheYDWmdbc_JlaDhMbTOI39B5RpS8kHhSz-WCJoApDKsC_la8mcKWGn9WOIYp02VzZfGZC8UJJvaKqeoRUMlqc7KQu3Cndw_EwLWFFHnx1RIbGdpHmxGBZYuyD2DkPt1Xf7CEHDtaniaM7FhGw32glFmdA0Jz1QXyRE" alt="Campus de l&#39;Institut Universitaire de Technologie de Douala" class="w-full h-full object-cover opacity-35" data-stitch-original-src="94978d127fb25e6f===../../images/iut_douala_campus.jpg">
+          <div class="absolute inset-0 bg-primary/70"></div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-gutter-lg xl:px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+              ORIA, votre passerelle vers l&#39;excellence à l&#39;IUT de Douala
+            </h1>
+            <p class="font-quote text-quote-lg text-peach">
+              S&#39;informer • S&#39;orienter • Réussir
+            </p>
+            <p class="text-body-lg text-on-primary/90 max-w-prose text-pretty">
+              Portail officiel d&#39;orientation, catalogue des 13 départements, préparation au concours d&#39;entrée et suivi académique unifié pour les futurs bacheliers, parents et étudiants.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="#orientation" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-accent text-on-accent font-title shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Commencer mon orientation</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#formations" data-component-id="button-hero-outline" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full border border-on-primary/60 text-on-primary font-title hover:bg-surface-container/10 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Découvrir l&#39;IUT</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Carte Flottante "Votre parcours, notre priorité" -->
+          <div class="lg:col-span-5">
+            <article data-component-id="card-hero-highlight" data-component-type="card" data-component-variant="elevated" class="bg-surface-container text-on-surface rounded-lg p-gutter-lg shadow-lg border border-outline-variant flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Votre parcours, notre priorité</h2>
+                <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container text-label-sm font-medium">Rentrée 2026</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-success text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <span class="text-body-md text-on-surface">Orientation intelligente selon votre série de Bac</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-success text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <span class="text-body-md text-on-surface">Fiches officielles DUT, BTS &amp; Licence Pro</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-success text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <span class="text-body-md text-on-surface">Checklist concours BICEC &amp; guide vestimentaire</span>
+                </li>
+              </ul>
+              <footer class="pt-gutter-xs flex items-center justify-between text-body-sm text-on-surface-variant border-t border-outline-variant">
+                <span class="inline-flex items-center gap-1 font-medium text-primary">
+                  <span class="material-symbols-outlined text-accent text-[18px]" aria-hidden="true">school</span>
+                  IUT de Douala — 13 départements
+                </span>
+                <span class="tabular-nums font-semibold text-secondary">Phase 1 MVP</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Orientation Intelligente (Questionnaire progressif 4 étapes) -->
+      <section id="orientation" class="max-w-7xl mx-auto px-gutter-lg py-section">
+        <div class="bg-surface-container border border-outline-variant rounded-xl p-gutter-xl shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg text-primary">Orientation Intelligente</h2>
+            <p class="text-body-md text-on-surface-variant text-pretty">
+              Répondez à 4 questions rapides sur votre baccalauréat, vos acquis et vos ambitions pour découvrir les filières de l&#39;IUT de Douala les plus adaptées à votre profil.
+            </p>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCve_ljnCJbAttoarOEhqgVb7uBXv5ZH9pSRmuiIsmpxLPGV02BMB3ZDuGH_n239i_ET7pKgg2iQICDxTM0t4UsWiUCn9syi02FBQtpInZ8-Ntd8YJgZLANor11XN0r-wc_F4CcURQjLBLXcYS41jv0F5eozu6iUSU9lat8iKnKOEZW6OKXdYAg6IMFC8xGClW5zxPl4YwALgBNrk-sPpt2K0N8DddT4vP-jY_et91lVnZQt5Goz_Sk2vfsW2ck" alt="Étudiant à l&#39;IUT de Douala utilisant la plateforme d&#39;orientation ORIA" class="w-full h-56 object-cover rounded-lg border border-outline-variant" data-stitch-original-src="821f33abf730a78d===../../images/student_orientation.jpg">
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <!-- Barre de progression du profilage -->
+            <div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+              <span id="orient-step-label" class="font-title font-semibold text-primary">Étape 1 sur 4 — Série du baccalauréat</span>
+              <span id="orient-progress-pct" class="tabular-nums font-semibold text-secondary">25%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+              <div id="orient-progress-bar" class="h-full bg-accent rounded-full transition-all duration-surface-enter" style="width: 25%;"></div>
+            </div>
+
+            <!-- Conteneur dynamique des étapes -->
+            <div id="orient-wizard-body" class="bg-surface-container-low rounded-lg p-gutter-lg border border-outline-variant min-h-[240px] flex flex-col justify-between gap-gutter-md">
+              <!-- Injecté par JS -->
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md">
+              <button id="orient-prev-btn" type="button" class="px-gutter-md py-2 rounded-full border border-outline-variant text-primary font-title text-label-lg hover:bg-surface-container-low disabled:bg-surface-container-low disabled:text-on-surface-variant disabled:cursor-not-allowed" disabled>
+                Précédent
+              </button>
+              <button id="orient-reset-btn" type="button" class="hidden px-gutter-md py-2 rounded-full border border-outline-variant text-primary font-title text-label-lg hover:bg-surface-container-low">
+                Recommencer le test
+              </button>
+              <button id="orient-next-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-accent text-on-accent font-title text-label-lg hover:opacity-95">
+                <span>Étape suivante</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalogue des Formations & 13 Départements -->
+      <section id="formations" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg xl:px-gutter-xl pb-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-md lg:text-headline-lg text-primary">Catalogue des Formations (13 départements)</h2>
+            <p class="text-body-md text-on-surface-variant">Filtrez par cycle (DUT, BTS, Licence Pro) ou recherchez une filière pour consulter ses débouchés et son matériel requis.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[18px]" aria-hidden="true">search</span>
+              <input id="formation-search" type="search" placeholder="Rechercher MMI, GLT, GI..." class="rounded-full border border-outline-variant bg-surface-container pl-9 pr-gutter-md py-2 text-body-sm text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary-container">
+            </div>
+            <div role="tablist" aria-label="Filtrer par cycle" class="inline-flex items-center gap-1 bg-surface-container p-1 rounded-full border border-outline-variant">
+              <button type="button" data-cycle="all" class="cycle-tab px-3 py-1 rounded-full bg-primary text-on-primary font-title text-label-sm">Tous</button>
+              <button type="button" data-cycle="DUT" class="cycle-tab px-3 py-1 rounded-full text-on-surface-variant hover:bg-surface-container-low font-title text-label-sm">DUT</button>
+              <button type="button" data-cycle="BTS" class="cycle-tab px-3 py-1 rounded-full text-on-surface-variant hover:bg-surface-container-low font-title text-label-sm">BTS</button>
+              <button type="button" data-cycle="LP" class="cycle-tab px-3 py-1 rounded-full text-on-surface-variant hover:bg-surface-container-low font-title text-label-sm">Licence Pro</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="formations-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
+          <!-- Injecté par JS -->
+        </div>
+      </section>
+
+      <!-- Vie de Campus & Infrastructures Modernes -->
+      <section id="campus-life" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg xl:px-gutter-xl pb-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-md lg:text-headline-lg text-primary">Vie de campus &amp; Infrastructures modernes</h2>
+            <p class="text-body-md text-on-surface-variant">Des laboratoires équipés, une bibliothèque collaborative et une vie associative dynamique au cœur de l&#39;IUT de Douala.</p>
+          </div>
+          <a href="../annuaire-departements-equipes/AnnuaireDepartementsEquipes.html" class="inline-flex items-center gap-gutter-xs text-label-lg font-title text-primary hover:underline">
+            <span>Découvrir les équipes étudiantes</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
+          <article class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden shadow-sm flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0ZpriWMmva_irDQspRwMLFx4aqSQTRGEeRpo3C7amQ-dYDlLGtfov_Qn5JjylW5E9i8NWkkW10BJ4mId4ranOjyBThHpNG9Z5GmBJ3mRP7IxXiKSjQnSPz0s2rZip_e94c8Y2LDtgNNfmM9aeZye62OZ8oLbo3SwLITfAga2uR3Bgi57NSeXsL-PfqzSQfJ4mgtxC06sQ0XUDxMCJvPYTStMVVDH9raXghwDLEA3UHxIPOs-SkLCFlCnQcFtOUg" alt="Laboratoires informatiques et multimédia modernes de l&#39;IUT de Douala" class="w-full h-48 object-cover" data-stitch-original-src="e52d1508ba485017===../../images/campus_lab_facilities.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-primary">Laboratoires &amp; Ateliers Techniques</h3>
+              <p class="text-body-sm text-on-surface-variant">Postes de travail spécialisés pour les travaux pratiques en MMI, Génie Logiciel, Réseaux et Automatismes.</p>
+            </div>
+          </article>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden shadow-sm flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKj5VGcuTiroG2m0ktHB21dHZxinGHZXbfPEbRQX4uO77g9aA9aG2qjyFQEiP_TIT5BszemdxCGH7EGdtG-S_ktt17dwVwxMwVJddhLWQKF8uLO5qJjINQYfa76NASj1KLRg2Ui8tzcuAqTS4CrEjpQGOcvwy0YEvOKJvNPwh8sr-SrdmRL3UvBFz3ZrWXGY3oZ1AVo8VKWRiH3mmdvk6eWTzBqa9MdWPt15ESZvV5qialXdi-bFPGug90xAdE" alt="Étudiants de l&#39;IUT de Douala échangeant sur le campus" class="w-full h-48 object-cover" data-stitch-original-src="45cd469e861801da===../../images/student_campus_life.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-primary">Communauté &amp; Projets Interdisciplinaires</h3>
+              <p class="text-body-sm text-on-surface-variant">13 départements réunis autour de clubs technologiques, d&#39;équipes projets et d&#39;événements d&#39;intégration.</p>
+            </div>
+          </article>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden shadow-sm flex flex-col md:col-span-2 xl:col-span-1">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdZyGmN7rBFVuzzp-anwPmdo5piiQcx8K7YRBo3eDwaPWwALEWse2JmF6MHwmklcsERlTR4Rm8chi71ix3uQEXD6ZpSlGf_wIOloCzAdEbZFwbTGw8CMS6munq8gSxH-y2dbZv_FMU-d_rG5T949rvKYoTIGohkSNfvIwYU94lrIf2njjYSaS2PsXrhQcAYsFGaadVO3a1t-9VE2J7jcj3rnqwA-M688xpky95XpqCJCfggKypJfEqXAerMiPzMw" alt="Bibliothèque universitaire et espace de révision collaboratif" class="w-full h-48 object-cover" data-stitch-original-src="aa359fe8e7af6711===../../images/campus_library_study.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-primary">Espaces de Révision &amp; Médiathèque</h3>
+              <p class="text-body-sm text-on-surface-variant">Salles connectées dédiées à la préparation des contrôles continus et aux séances de mentorat entre promotions.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Checklist Interactive du Concours & Guide Vestimentaire -->
+      <section id="concours" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg xl:px-gutter-xl pb-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Checklist Concours -->
+        <div class="lg:col-span-6 bg-surface-container border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-primary">Checklist Concours d&#39;Entrée</h2>
+              <p class="text-body-sm text-on-surface-variant">Préparez votre dossier complet sans risque de rejet.</p>
+            </div>
+            <span id="checklist-counter" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-title text-label-sm tabular-nums">0 / 6 (0%)</span>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+            <div id="checklist-bar" class="h-full bg-success rounded-full transition-all duration-surface-enter" style="width: 0%;"></div>
+          </div>
+
+          <ul id="checklist-items" class="flex flex-col gap-gutter-sm">
+            <!-- Injecté par JS -->
+          </ul>
+
+          <div id="checklist-missing" class="p-gutter-md rounded-md bg-warning-container text-on-warning-container text-body-sm">
+            <!-- Injecté par JS -->
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <span class="text-body-sm text-on-surface-variant">Avancement sauvegardé automatiquement</span>
+            <button id="download-checklist-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-secondary text-on-secondary font-title text-label-lg hover:opacity-95">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Télécharger le récapitulatif</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Guide Vestimentaire (5 jours) -->
+        <div id="dress-code" class="lg:col-span-6 bg-surface-container border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-primary">Guide Vestimentaire Officiel</h2>
+              <p class="text-body-sm text-on-surface-variant">Tenues obligatoires dès l&#39;entrée du campus de l&#39;IUT.</p>
+            </div>
+            <span id="today-dress-badge" class="px-3 py-1 rounded-full bg-peach text-on-peach font-title text-label-sm">Aujourd&#39;hui</span>
+          </div>
+
+          <div id="dress-code-list" class="flex flex-col gap-gutter-sm">
+            <!-- Injecté par JS -->
+          </div>
+
+          <div class="p-gutter-md rounded-md bg-error-container text-on-error-container text-body-sm flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">block</span>
+            <span>Interdiction stricte des jeans déchirés (destroy), culottes et tenues négligées dans l&#39;enceinte de l&#39;établissement.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-primary text-on-primary py-gutter-lg border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-sm text-on-primary/80">
+        <span>© 2026 ORIA — Écosystème Numérique Universitaire • IUT de Douala</span>
+        <span>Phase 1 MVP • Orientation, Formations, Concours &amp; Dress Code</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal Détail Filière -->
+  <div id="filiere-modal" class="hidden fixed inset-0 z-50 bg-primary/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-filiere-title">
+    <div class="bg-surface-container text-on-surface rounded-xl max-w-2xl w-full p-gutter-xl shadow-xl border border-outline-variant max-h-[90vh] overflow-y-auto flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+        <div>
+          <span id="modal-filiere-dept" class="text-label-sm text-secondary font-semibold">Département</span>
+          <h3 id="modal-filiere-title" class="font-headline text-headline-md text-primary">Nom de la filière</h3>
+        </div>
+        <button id="close-filiere-modal" type="button" aria-label="Fermer" class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div id="modal-filiere-content" class="flex flex-col gap-gutter-md text-body-md"></div>
+    </div>
+  </div>
+
+  <!-- Modal Sélecteur de Rôle -->
+  <div id="role-modal" class="hidden fixed inset-0 z-50 bg-primary/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="role-modal-title">
+    <div class="bg-surface-container text-on-surface rounded-xl max-w-md w-full p-gutter-lg shadow-xl border border-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="role-modal-title" class="font-headline text-headline-md text-primary">Changer de profil d&#39;accès</h3>
+        <button id="close-role-modal" type="button" aria-label="Fermer" class="w-8 h-8 rounded-full bg-surface-container-low text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <p class="text-body-sm text-on-surface-variant">Chaque rôle accède uniquement aux fonctionnalités autorisées par le cahier des charges ORIA.</p>
+      <div class="grid grid-cols-1 gap-gutter-xs" id="role-options">
+        <button type="button" data-role="Futur bachelier" class="role-opt text-left px-gutter-md py-2.5 rounded-md border border-outline-variant hover:border-secondary font-title text-label-lg text-primary">Futur bachelier (Orientation &amp; Concours)</button>
+        <button type="button" data-role="Parent" class="role-opt text-left px-gutter-md py-2.5 rounded-md border border-outline-variant hover:border-secondary font-title text-label-lg text-primary">Parent (Suivi filières &amp; frais)</button>
+        <button type="button" data-role="Étudiant" class="role-opt text-left px-gutter-md py-2.5 rounded-md border border-outline-variant hover:border-secondary font-title text-label-lg text-primary">Étudiant IUT (Dashboard, Quiz &amp; Équipes)</button>
+        <button type="button" data-role="Délégué de classe" class="role-opt text-left px-gutter-md py-2.5 rounded-md border border-outline-variant hover:border-secondary font-title text-label-lg text-primary">Délégué de classe (Validation cours)</button>
+        <button type="button" data-role="Administrateur" class="role-opt text-left px-gutter-md py-2.5 rounded-md border border-outline-variant hover:border-secondary font-title text-label-lg text-primary">Administrateur IUT (Supervision)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const storage = {
+        get(key, fallback) {
+          try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+        },
+        set(key, val) {
+          try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+      };
+
+      // --- 1. Catalogue officiel des formations ---
+      const FORMATIONS = [
+        {
+          id: "mmi",
+          code: "MMI",
+          nom: "Métiers du Multimédia et de l'Internet",
+          departement: "Département Teco (Techniques Commerciales)",
+          cycles: ["DUT", "BTS", "LP"],
+          presentation: "Formation polyvalente alliant design graphique, développement web, audiovisuel et stratégie de communication digitale.",
+          competences: ["Infographie & UI/UX Design", "Développement Web Front & Back", "Community Management & Montage vidéo"],
+          debouches: ["Infographiste", "Développeur Web", "Community Manager", "Chef de projet digital"],
+          materiel: "Ordinateur portable (Core i5 / Ryzen 5 minimum, 8 à 16 Go RAM, SSD 512 Go).",
+          logiciels: ["Figma", "Adobe Photoshop / Illustrator", "VS Code", "Premiere Pro"]
+        },
+        {
+          id: "glt",
+          code: "GLT",
+          nom: "Génie Logistique et Transport",
+          departement: "Département GLT",
+          cycles: ["DUT", "BTS", "LP"],
+          presentation: "Maîtrise de la chaîne logistique, du transport multimodal, du transit portuaire et de la gestion des stocks au Port Autonome de Douala.",
+          competences: ["Gestion des approvisionnements", "Transit & Douanes CEMAC", "Exploitation transport & entrepôts"],
+          debouches: ["Responsable logistique", "Agent de transit", "Gestionnaire de flotte", "Chef d'entrepôt"],
+          materiel: "Ordinateur portable standard (Core i3/i5, 8 Go RAM) pour la gestion ERP.",
+          logiciels: ["Excel avancé", "Odoo / SAP Logistique", "MS Project"]
+        },
+        {
+          id: "gi",
+          code: "GI",
+          nom: "Génie Informatique",
+          departement: "Département GI (Génie Informatique)",
+          cycles: ["DUT", "BTS", "LP"],
+          presentation: "Conception de systèmes logiciels, bases de données, réseaux informatiques et cybersécurité appliquée aux entreprises.",
+          competences: ["Programmation orientée objet", "Administration systèmes & réseaux", "Sécurité des infrastructures"],
+          debouches: ["Développeur Full-Stack", "Administrateur systèmes & réseaux", "Analyste cybersécurité"],
+          materiel: "Ordinateur portable (Core i5/i7, 16 Go RAM recommandés, SSD 512 Go).",
+          logiciels: ["VS Code", "Docker", "PostgreSQL", "Linux / Cisco Packet Tracer"]
+        },
+        {
+          id: "teco",
+          code: "Teco",
+          nom: "Techniques Commerciales",
+          departement: "Département Teco",
+          cycles: ["DUT", "BTS"],
+          presentation: "Formation aux techniques de vente, négociation B2B, marketing opérationnel et relation client.",
+          competences: ["Négociation commerciale", "Études de marché", "Gestion de portefeuille client"],
+          debouches: ["Chargé de clientèle", "Responsable commercial", "Chef de produit junior"],
+          materiel: "Ordinateur portable bureautique (8 Go RAM).",
+          logiciels: ["Suite Office", "HubSpot CRM", "Canva"]
+        },
+        {
+          id: "geii",
+          code: "GEII",
+          nom: "Génie Électrique et Informatique Industrielle",
+          departement: "Département GEII",
+          cycles: ["DUT", "BTS", "LP"],
+          presentation: "Électrotechnique, automatismes industriels, énergies renouvelables et systèmes embarqués.",
+          competences: ["Câblage & maintenance industrielle", "Programmation d'automates (API)", "Électronique de puissance"],
+          debouches: ["Automaticien", "Technicien énergie & maintenance", "Intégrateur systèmes embarqués"],
+          materiel: "Ordinateur portable (Core i5, 8 Go RAM) + multimètre personnel recommandé.",
+          logiciels: ["MATLAB", "TIA Portal", "Proteus"]
+        },
+        {
+          id: "gcf",
+          code: "GCF",
+          nom: "Gestion Comptable et Financière",
+          departement: "Département GCF",
+          cycles: ["DUT", "BTS", "LP"],
+          presentation: "Comptabilité OHADA, fiscalité camerounaise, contrôle de gestion et audit financier.",
+          competences: ["Comptabilité générale OHADA", "Fiscalité & paie", "Analyse financière"],
+          debouches: ["Comptable", "Contrôleur de gestion junior", "Assistant auditeur"],
+          materiel: "Ordinateur portable bureautique avec pavé numérique recommandé.",
+          logiciels: ["Sage Saari Comptabilité", "Excel avancé"]
+        }
+      ];
+
+      let activeCycle = "all";
+      let searchQuery = "";
+
+      function renderFormations() {
+        const grid = document.getElementById("formations-grid");
+        const filtered = FORMATIONS.filter(f => {
+          const matchCycle = activeCycle === "all" || f.cycles.includes(activeCycle);
+          const q = searchQuery.trim().toLowerCase();
+          const matchQ = !q || f.nom.toLowerCase().includes(q) || f.code.toLowerCase().includes(q) || f.departement.toLowerCase().includes(q);
+          return matchCycle && matchQ;
+        });
+
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="col-span-full p-gutter-xl text-center bg-surface-container rounded-lg border border-outline-variant text-on-surface-variant">Aucune filière ne correspond à votre recherche.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(f => `
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <span class="px-2.5 py-1 rounded-md bg-primary text-on-primary font-title text-label-sm">${f.code}</span>
+                <div class="flex flex-wrap gap-1">
+                  ${f.cycles.map(c => `<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm">${c}</span>`).join("")}
+                </div>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">${f.nom}</h3>
+              <p class="text-body-sm text-secondary font-medium">${f.departement}</p>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">${f.presentation}</p>
+            </div>
+            <button type="button" data-filiere-id="${f.id}" class="open-filiere-btn inline-flex items-center justify-between w-full px-gutter-md py-2 rounded-md bg-surface-container-low text-primary font-title text-label-lg hover:bg-peach transition-colors duration-state-change">
+              <span>Voir la fiche complète</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll(".open-filiere-btn").forEach(btn => {
+          btn.addEventListener("click", () => openFiliereModal(btn.dataset.filiereId));
+        });
+      }
+
+      function openFiliereModal(id) {
+        const f = FORMATIONS.find(item => item.id === id);
+        if (!f) return;
+        document.getElementById("modal-filiere-dept").textContent = f.departement;
+        document.getElementById("modal-filiere-title").textContent = `${f.code} — ${f.nom}`;
+        document.getElementById("modal-filiere-content").innerHTML = `
+          <div class="flex flex-wrap gap-2">${f.cycles.map(c => `<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-medium">${c}</span>`).join("")}</div>
+          <p class="text-on-surface">${f.presentation}</p>
+          <div>
+            <h4 class="font-title text-title-md text-primary mb-1">Compétences acquises</h4>
+            <ul class="list-disc pl-5 text-on-surface-variant">${f.competences.map(c => `<li>${c}</li>`).join("")}</ul>
+          </div>
+          <div>
+            <h4 class="font-title text-title-md text-primary mb-1">Débouchés professionnels</h4>
+            <p class="text-on-surface-variant">${f.debouches.join(" • ")}</p>
+          </div>
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+            <h4 class="font-title text-title-md text-primary mb-1">Matériel &amp; Logiciels recommandés</h4>
+            <p class="text-body-sm text-on-surface mb-1"><strong>Matériel :</strong> ${f.materiel}</p>
+            <p class="text-body-sm text-on-surface"><strong>Logiciels :</strong> ${f.logiciels.join(", ")}</p>
+          </div>
+        `;
+        document.getElementById("filiere-modal").classList.remove("hidden");
+      }
+
+      document.getElementById("close-filiere-modal").addEventListener("click", () => {
+        document.getElementById("filiere-modal").classList.add("hidden");
+      });
+
+      document.querySelectorAll(".cycle-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          activeCycle = tab.dataset.cycle;
+          document.querySelectorAll(".cycle-tab").forEach(t => {
+            t.className = "cycle-tab px-3 py-1 rounded-full text-on-surface-variant hover:bg-surface-container-low font-title text-label-sm";
+          });
+          tab.className = "cycle-tab px-3 py-1 rounded-full bg-primary text-on-primary font-title text-label-sm";
+          renderFormations();
+        });
+      });
+
+      document.getElementById("formation-search").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderFormations();
+      });
+
+      // --- 2. Orientation Intelligente (4 étapes) ---
+      const ORIENT_STEPS = [
+        {
+          label: "Étape 1 sur 4 — Série du baccalauréat",
+          question: "Quelle est votre série de baccalauréat ?",
+          key: "serie",
+          options: [
+            { value: "scientifique", title: "Série Scientifique (C, D, E, TI)", desc: "Mathématiques, physique, sciences ou informatique." },
+            { value: "technique", title: "Série Technique (F, G, STT)", desc: "Électrotechnique, mécanique, gestion ou commerce." },
+            { value: "litteraire", title: "Série Littéraire (A1, A2, A4)", desc: "Communication, langues, expression et sciences humaines." }
+          ]
+        },
+        {
+          label: "Étape 2 sur 4 — Compétences acquises",
+          question: "Quelles compétences maîtrisez-vous déjà le mieux ?",
+          key: "competence",
+          options: [
+            { value: "crea", title: "Création visuelle, rédaction ou web", desc: "Design, réseaux sociaux, montage ou création de sites." },
+            { value: "code", title: "Logique, algorithmique &amp; systèmes", desc: "Programmation, dépannage informatique ou mathématiques." },
+            { value: "gestion", title: "Organisation, chiffres &amp; négociation", desc: "Comptabilité, commerce, logistique ou gestion de projet." }
+          ]
+        },
+        {
+          label: "Étape 3 sur 4 — Centres d'intérêt",
+          question: "Quel univers professionnel vous attire le plus ?",
+          key: "interet",
+          options: [
+            { value: "digital", title: "Digital, Médias &amp; Technologies", desc: "Applications web, infographie, innovation numérique." },
+            { value: "industrie", title: "Industrie, Énergie &amp; Logistique", desc: "Réseaux électriques, portuaire, transport et production." },
+            { value: "business", title: "Commerce, Finance &amp; Entreprise", desc: "Marketing, relation client, comptabilité et management." }
+          ]
+        },
+        {
+          label: "Étape 4 sur 4 — Objectif professionnel",
+          question: "Quel est votre objectif principal après l'IUT ?",
+          key: "objectif",
+          options: [
+            { value: "insertion", title: "Insertion professionnelle directe", desc: "Entrer rapidement en entreprise après un DUT ou BTS." },
+            { value: "entrepreneuriat", title: "Entrepreneuriat &amp; projets", desc: "Créer mon agence, startup ou activité indépendante." },
+            { value: "etudes", title: "Poursuite d'études (Licence Pro / Ingénieur)", desc: "Approfondir mon expertise après le cycle DUT." }
+          ]
+        }
+      ];
+
+      let orientStep = 0;
+      const orientAnswers = storage.get("oria_orient_answers", {
+        serie: "scientifique",
+        competence: "crea",
+        interet: "digital",
+        objectif: "entrepreneuriat"
+      });
+
+      function renderOrientWizard() {
+        const body = document.getElementById("orient-wizard-body");
+        const prevBtn = document.getElementById("orient-prev-btn");
+        const nextBtn = document.getElementById("orient-next-btn");
+        const resetBtn = document.getElementById("orient-reset-btn");
+        const stepLabel = document.getElementById("orient-step-label");
+        const pctLabel = document.getElementById("orient-progress-pct");
+        const bar = document.getElementById("orient-progress-bar");
+
+        if (orientStep < ORIENT_STEPS.length) {
+          const s = ORIENT_STEPS[orientStep];
+          const pct = Math.round(((orientStep + 1) / ORIENT_STEPS.length) * 100);
+          stepLabel.textContent = s.label;
+          pctLabel.textContent = `${pct}%`;
+          bar.style.width = `${pct}%`;
+          prevBtn.disabled = orientStep === 0;
+          nextBtn.classList.remove("hidden");
+          resetBtn.classList.add("hidden");
+          nextBtn.querySelector("span").textContent = orientStep === ORIENT_STEPS.length - 1 ? "Voir mes recommandations" : "Étape suivante";
+
+          body.innerHTML = `
+            <div>
+              <h3 class="font-title text-title-md text-primary mb-gutter-md">${s.question}</h3>
+              <div class="grid grid-cols-1 gap-gutter-sm">
+                ${s.options.map(opt => {
+                  const selected = orientAnswers[s.key] === opt.value;
+                  return `
+                    <button type="button" data-val="${opt.value}" class="orient-opt text-left p-gutter-md rounded-md border ${selected ? "border-accent bg-accent-container" : "border-outline-variant bg-surface-container hover:border-secondary"} transition-colors duration-state-change">
+                      <div class="font-title text-label-lg text-primary">${opt.title}</div>
+                      <div class="text-body-sm text-on-surface-variant">${opt.desc}</div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+          body.querySelectorAll(".orient-opt").forEach(btn => {
+            btn.addEventListener("click", () => {
+              orientAnswers[s.key] = btn.dataset.val;
+              storage.set("oria_orient_answers", orientAnswers);
+              renderOrientWizard();
+            });
+          });
+        } else {
+          stepLabel.textContent = "Résultat personnalisé — Filières recommandées";
+          pctLabel.textContent = "100%";
+          bar.style.width = "100%";
+          prevBtn.disabled = false;
+          nextBtn.classList.add("hidden");
+          resetBtn.classList.remove("hidden");
+
+          let recos = ["mmi", "gi"];
+          if (orientAnswers.interet === "industrie") recos = ["glt", "geii"];
+          else if (orientAnswers.interet === "business") recos = ["teco", "gcf"];
+          else if (orientAnswers.serie === "litteraire") recos = ["mmi", "teco"];
+
+          const matched = recos.map(id => FORMATIONS.find(f => f.id === id)).filter(Boolean);
+          body.innerHTML = `
+            <div class="flex flex-col gap-gutter-md">
+              <div class="p-gutter-md rounded-md bg-success-container text-on-success-container text-body-sm">
+                <strong>Passerelle Lycée → IUT :</strong> Avec votre profil (${orientAnswers.serie}), vos acquis correspondent directement aux exigences pratiques de ces filières.
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                ${matched.map(f => `
+                  <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-1">
+                    <span class="font-title text-title-md text-primary">${f.code} — ${f.nom}</span>
+                    <span class="text-body-sm text-secondary">${f.departement}</span>
+                    <span class="text-body-sm text-on-surface-variant">Débouchés : ${f.debouches.slice(0, 2).join(", ")}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById("orient-prev-btn").addEventListener("click", () => {
+        if (orientStep > 0) { orientStep--; renderOrientWizard(); }
+      });
+      document.getElementById("orient-next-btn").addEventListener("click", () => {
+        if (orientStep < ORIENT_STEPS.length) { orientStep++; renderOrientWizard(); }
+      });
+      document.getElementById("orient-reset-btn").addEventListener("click", () => {
+        orientStep = 0; renderOrientWizard();
+      });
+
+      // --- 3. Checklist Concours ---
+      const CHECKLIST = [
+        { id: "photos", label: "4 photos d'identité récentes au format 4x4" },
+        { id: "medical", label: "Certificat médical réglementaire" },
+        { id: "bac", label: "Copie certifiée conforme du baccalauréat (ou attestation de réussite)" },
+        { id: "naissance", label: "Copie certifiée conforme de l'acte de naissance" },
+        { id: "bicec", label: "Reçu officiel de paiement des frais de concours (BICEC)" },
+        { id: "fiches", label: "Fiches officielles de candidature complétées" }
+      ];
+      let checkedState = storage.get("oria_concours_checklist", { photos: true, medical: true, bac: true, naissance: false, bicec: false, fiches: false });
+
+      function renderChecklist() {
+        const list = document.getElementById("checklist-items");
+        const doneCount = CHECKLIST.filter(i => checkedState[i.id]).length;
+        const pct = Math.round((doneCount / CHECKLIST.length) * 100);
+        document.getElementById("checklist-counter").textContent = `${doneCount} / ${CHECKLIST.length} (${pct}%)`;
+        document.getElementById("checklist-bar").style.width = `${pct}%`;
+
+        list.innerHTML = CHECKLIST.map(item => {
+          const checked = !!checkedState[item.id];
+          return `
+            <li>
+              <label class="flex items-center gap-gutter-sm p-gutter-sm rounded-md border ${checked ? "border-success/40 bg-success-container/30" : "border-outline-variant bg-surface-container-low"} cursor-pointer">
+                <input type="checkbox" data-check-id="${item.id}" ${checked ? "checked" : ""} class="rounded text-success focus:ring-success">
+                <span class="text-body-md ${checked ? "line-through text-on-surface-variant" : "text-on-surface"}">${item.label}</span>
+              </label>
+            </li>
+          `;
+        }).join("");
+
+        list.querySelectorAll("input[type='checkbox']").forEach(cb => {
+          cb.addEventListener("change", () => {
+            checkedState[cb.dataset.checkId] = cb.checked;
+            storage.set("oria_concours_checklist", checkedState);
+            renderChecklist();
+          });
+        });
+
+        const missing = CHECKLIST.filter(i => !checkedState[i.id]);
+        const missingBox = document.getElementById("checklist-missing");
+        if (missing.length === 0) {
+          missingBox.className = "p-gutter-md rounded-md bg-success-container text-on-success-container text-body-sm";
+          missingBox.textContent = "Dossier complet ! Toutes les pièces officielles sont prêtes pour le dépôt à l'IUT.";
+        } else {
+          missingBox.className = "p-gutter-md rounded-md bg-warning-container text-on-warning-container text-body-sm";
+          missingBox.innerHTML = `<strong>Pièces manquantes (${missing.length}) :</strong> ${missing.map(m => m.label).join(" ; ")}.`;
+        }
+      }
+
+      document.getElementById("download-checklist-btn").addEventListener("click", () => {
+        const done = CHECKLIST.filter(i => checkedState[i.id]).length;
+        alert(`Récapitulatif enregistré : ${done}/${CHECKLIST.length} pièces prêtes pour le concours d'entrée à l'IUT de Douala.`);
+      });
+
+      // --- 4. Guide Vestimentaire (5 jours) ---
+      const DRESS_CODE = [
+        { dayIndex: 1, jour: "Lundi", titre: "Tenue de rigueur", desc: "Veste obligatoire pour accéder à l'enceinte de l'établissement." },
+        { dayIndex: 2, jour: "Mardi", titre: "Tenue responsable", desc: "Chemise habillée et pantalon classique (« pantalon monsieur »)." },
+        { dayIndex: 3, jour: "Mercredi", titre: "Tenue traditionnelle", desc: "Port de la tenue traditionnelle valorisant l'identité culturelle." },
+        { dayIndex: 4, jour: "Jeudi", titre: "Tenue d'appartenance", desc: "Polo officiel du département de rattachement de l'étudiant." },
+        { dayIndex: 5, jour: "Vendredi", titre: "Tenue de ville responsable", desc: "T-shirt blanc et pantalon jean sobre." }
+      ];
+
+      function renderDressCode() {
+        const today = new Date().getDay();
+        const activeDay = (today >= 1 && today <= 5) ? today : 1;
+        const container = document.getElementById("dress-code-list");
+        const activeObj = DRESS_CODE.find(d => d.dayIndex === activeDay);
+        document.getElementById("today-dress-badge").textContent = `Aujourd'hui : ${activeObj.jour}`;
+
+        container.innerHTML = DRESS_CODE.map(d => {
+          const isToday = d.dayIndex === activeDay;
+          return `
+            <div class="p-gutter-md rounded-md border ${isToday ? "bg-peach border-accent" : "bg-surface-container-low border-outline-variant"} flex items-start justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-title text-title-md text-primary">${d.jour} — ${d.titre}</span>
+                  ${isToday ? `<span class="px-2 py-0.5 rounded-full bg-primary text-on-primary text-label-sm">Actif</span>` : ""}
+                </div>
+                <p class="text-body-sm text-on-surface mt-0.5">${d.desc}</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[22px] shrink-0" aria-hidden="true">checkroom</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // --- 5. Sélecteur de rôle ---
+      const roleModal = document.getElementById("role-modal");
+      document.getElementById("open-role-modal-btn").addEventListener("click", () => roleModal.classList.remove("hidden"));
+      document.getElementById("close-role-modal").addEventListener("click", () => roleModal.classList.add("hidden"));
+      document.querySelectorAll(".role-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("active-role-label").textContent = btn.dataset.role;
+          roleModal.classList.add("hidden");
+        });
+      });
+
+      renderFormations();
+      renderOrientWizard();
+      renderChecklist();
+      renderDressCode();
+    })();
+  </script>
+
+
+</body></html>

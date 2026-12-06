@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORIA — Paiement des Quitus (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a038fba949febd35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A2B4B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#1A2B4B',
+        'accent': '#EB8334',
+        'on-accent': '#1A2B4B',
+        'accent-container': '#FFEDE4',
+        'on-accent-container': '#512400',
+        'peach': '#F8CBAB',
+        'on-peach': '#1A2B4B',
+        'secondary': '#1A78D2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FF',
+        'on-secondary-container': '#00315E',
+        'surface': '#F5F7FA',
+        'on-surface': '#202938',
+        'on-surface-variant': '#4E5E81',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F0F4FA',
+        'surface-container-high': '#E4E8F0',
+        'outline': '#C5C6CF',
+        'outline-variant': '#E1E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'quote': ['"Lora"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'quote-lg': ['18px', { lineHeight: '28px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Lora:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+  <div class="min-h-screen flex">
+
+    <!-- Navigation Latérale Desktop (identique au shell étudiant) -->
+    <aside class="w-64 shrink-0 bg-primary text-on-primary min-h-screen p-gutter-lg flex flex-col justify-between border-r border-outline-variant">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../portail-orientation/PortailOrientation.html" class="flex items-center gap-gutter-sm">
+          <svg width="34" height="34" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect x="22" y="2" width="28" height="28" rx="4" transform="rotate(45 22 2)" fill="#1A2B4B" stroke="#EB8334" stroke-width="2.5"></rect>
+            <circle cx="22" cy="22" r="6.5" stroke="#FFFFFF" stroke-width="3"></circle>
+          </svg>
+          <span class="font-display text-headline-md text-on-primary">ORIA</span>
+          <span class="px-2 py-0.5 rounded-sm bg-accent text-on-accent font-title text-label-sm font-bold">IUT</span>
+        </a>
+
+        <nav aria-label="Navigation étudiante" class="flex flex-col gap-1">
+          <a href="../tableau-de-bord-etudiant-desktop/TableauDeBordEtudiantDesktop.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-on-primary/85 hover:bg-surface-container/10 font-title text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span>Tableau de bord</span>
+          </a>
+          <a href="../espace-revision-quiz/EspaceRevisionQuiz.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-on-primary/85 hover:bg-surface-container/10 font-title text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">quiz</span>
+            <span>Révision &amp; Quiz</span>
+          </a>
+          <a href="../generateur-quiz-ia/GenerateurQuizIA.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-on-primary/85 hover:bg-surface-container/10 font-title text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">document_scanner</span>
+            <span>Quiz IA &amp; OCR</span>
+          </a>
+          <a href="../annuaire-departements-equipes/AnnuaireDepartementsEquipes.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-on-primary/85 hover:bg-surface-container/10 font-title text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">groups</span>
+            <span>Annuaire &amp; Équipes</span>
+          </a>
+          <a href="../messagerie-communautes/MessagerieCommunautes.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-on-primary/85 hover:bg-surface-container/10 font-title text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">chat</span>
+            <span>Messagerie</span>
+          </a>
+          <a href="../reels-rattrapage/ReelsRattrapage.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-on-primary/85 hover:bg-surface-container/10 font-title text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">smart_display</span>
+            <span>Reels &amp; Rattrapage</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-secondary text-on-secondary font-title text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span>Paiement Quitus</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md rounded-lg bg-surface-container/10 flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJMHx5JY5rooUbBQx03AlzxvWjFKUFt7V5tZIZFZmh_Ik07r7nZ3pSvQNaEeqMkij2w_aoUmMlIkaCcsTE3EI3af7PLCsvHQ8rVTM8QbzjvNJa4d_msMMoGjhhyCN22EYrTlEEfGJywo5Nxr2VyxOHzsiVufhCcIQqAMTSGu-iysfdsBrQiseZeACzL_U1I8HJwEsYyW4FI3X9wWPltZFEIayhK0TeZLXHenVwWdP3Qk2ituJSPsfYKg" alt="Tchamba Ngassa" class="w-10 h-10 rounded-full object-cover border border-peach" data-stitch-original-src="362ee765d37d07d0===../../images/avatar_tchamba.jpg">
+        <div>
+          <div class="font-title text-label-lg text-on-primary">Tchamba Ngassa</div>
+          <div class="text-body-sm text-peach">MMI 2 • Teco</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenu Principal -->
+    <div class="flex-1 flex flex-col">
+      <header class="bg-surface-container border-b border-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between">
+        <div>
+          <h1 class="font-headline text-headline-lg text-primary">Paiement de la Pension &amp; Quitus</h1>
+          <p class="text-body-sm text-on-surface-variant">Règlement multi-quitus sécurisé par compte de cantonnement UBA</p>
+        </div>
+        <a href="../gestion-incidents-paiement/GestionIncidentsPaiement.html" class="px-gutter-md py-2 rounded-full border border-outline-variant text-primary font-title text-label-lg hover:bg-surface-container-low">
+          Transparence &amp; Incidents
+        </a>
+      </header>
+
+      <main class="flex-1 p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Colonne gauche : Formulaire & Quitus (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-primary">1. Identification de l&#39;étudiant</h2>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm text-primary font-medium">Nom</span>
+                <input id="d-nom" type="text" value="Tchamba" class="rounded-md border border-outline-variant px-3 py-2 text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm text-primary font-medium">Prénom</span>
+                <input id="d-prenom" type="text" value="Ngassa" class="rounded-md border border-outline-variant px-3 py-2 text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1 col-span-2">
+                <span class="text-label-sm text-primary font-medium">Adresse e-mail</span>
+                <input id="d-email" type="email" value="tchamba.ngassa@iut-douala.cm" class="rounded-md border border-outline-variant px-3 py-2 text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm text-primary font-medium">Département</span>
+                <select id="d-dept" class="rounded-md border border-outline-variant px-3 py-2 text-body-sm">
+                  <option value="Teco">Teco</option>
+                  <option value="GLT">GLT</option>
+                  <option value="GI">GI</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm text-primary font-medium">Filière</span>
+                <select id="d-filiere" class="rounded-md border border-outline-variant px-3 py-2 text-body-sm">
+                  <option value="MMI 2">MMI 2</option>
+                  <option value="GLT 2">GLT 2</option>
+                  <option value="GI 2">GI 2</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-primary">2. Quitus sélectionnés</h2>
+              <button id="d-add-quitus" type="button" class="text-label-sm font-title text-primary underline">+ Ajouter un quitus</button>
+            </div>
+            <div id="d-quitus-list" class="flex flex-col gap-gutter-sm"></div>
+          </section>
+        </div>
+
+        <!-- Colonne droite : Récapitulatif, Paiement & Séquestre (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <span class="font-title text-title-md text-primary">Total à payer</span>
+              <span id="d-total" class="font-display text-headline-lg text-primary tabular-nums">100 000 FCFA</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-primary font-medium">Canal de paiement (Zone CEMAC)</span>
+              <select id="d-method" class="rounded-md border border-outline-variant px-3 py-2 text-body-sm">
+                <option value="Orange Money">Orange Money</option>
+                <option value="MTN Mobile Money">MTN Mobile Money</option>
+                <option value="Carte Bancaire">Carte Bancaire (UBA / Visa)</option>
+              </select>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-success-container/40 border border-success/30 text-body-sm text-on-surface">
+              <strong class="text-primary">Compte séquestre UBA :</strong> vos fonds sont protégés en cas de coupure réseau.
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-warning-container/60 border border-warning/30 text-body-sm text-on-surface flex flex-col gap-2">
+              <strong class="text-primary">Règle 80 % / 20 %</strong>
+              <span>Restitution de 80 % en cas d&#39;erreur de saisie utilisateur (ex. 80 000 sur 100 000 FCFA). Jamais appliquée aux pannes internes.</span>
+              <label class="flex items-start gap-2 font-medium text-primary cursor-pointer">
+                <input id="d-accept" type="checkbox" class="mt-0.5 rounded text-primary">
+                <span>J&#39;accepte la règle 80 % / 20 %.</span>
+              </label>
+            </div>
+
+            <button id="d-pay-btn" type="button" class="w-full py-3 rounded-full bg-accent text-on-accent font-title text-label-lg hover:opacity-95">
+              Initier le règlement (Démo CEMAC)
+            </button>
+
+            <div id="d-receipt" class="hidden p-gutter-md rounded-md bg-success-container text-on-success-container text-body-sm">
+              <strong>Reçu PDF généré (Démo)</strong> — Référence <span class="tabular-nums">REF-ORIA-2026-8841</span> prête pour votre dossier.
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let QUITUS = [
+        { id: "q1", titre: "Tranche 1 — Pension scolaire UBA", montant: 75000, selected: true },
+        { id: "q2", titre: "Frais médicaux & assurance campus", montant: 25000, selected: true }
+      ];
+      function fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA"; }
+      function render() {
+        const list = document.getElementById("d-quitus-list");
+        list.innerHTML = QUITUS.map(q => `
+          <label class="flex items-center justify-between p-gutter-sm rounded-md border border-outline-variant bg-surface-container-low cursor-pointer">
+            <div class="flex items-center gap-2">
+              <input type="checkbox" data-id="${q.id}" ${q.selected ? "checked" : ""} class="rounded text-primary">
+              <span class="font-title text-label-lg text-primary">${q.titre}</span>
+            </div>
+            <span class="font-title text-label-lg text-primary tabular-nums">${fmt(q.montant)}</span>
+          </label>
+        `).join("");
+        list.querySelectorAll("input").forEach(cb => cb.addEventListener("change", () => {
+          const item = QUITUS.find(x => x.id === cb.dataset.id);
+          if (item) item.selected = cb.checked;
+          updateTotal();
+        }));
+        updateTotal();
+      }
+      function updateTotal() {
+        const tot = QUITUS.filter(q => q.selected).reduce((a, b) => a + b.montant, 0);
+        document.getElementById("d-total").textContent = fmt(tot);
+      }
+      document.getElementById("d-add-quitus").addEventListener("click", () => {
+        QUITUS.push({ id: "q_" + Date.now(), titre: "Quitus carte étudiant", montant: 10000, selected: true });
+        render();
+      });
+      document.getElementById("d-pay-btn").addEventListener("click", () => {
+        if (!document.getElementById("d-accept").checked) {
+          alert("Veuillez accepter la règle 80 % / 20 % avant de continuer.");
+          return;
+        }
+        document.getElementById("d-receipt").classList.remove("hidden");
+      });
+      render();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORIA — Générateur de Quiz IA, Scan OCR &amp; Mutualisation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a038fba949febd35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A2B4B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#1A2B4B',
+        'accent': '#EB8334',
+        'on-accent': '#1A2B4B',
+        'accent-container': '#FFEDE4',
+        'on-accent-container': '#512400',
+        'peach': '#F8CBAB',
+        'on-peach': '#1A2B4B',
+        'secondary': '#1A78D2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FF',
+        'on-secondary-container': '#00315E',
+        'surface': '#F5F7FA',
+        'on-surface': '#202938',
+        'on-surface-variant': '#4E5E81',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F0F4FA',
+        'surface-container-high': '#E4E8F0',
+        'outline': '#C5C6CF',
+        'outline-variant': '#E1E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'quote': ['"Lora"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'quote-lg': ['18px', { lineHeight: '28px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Lora:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../tableau-de-bord-etudiant/TableauDeBordEtudiant.html" aria-label="Retour" class="w-9 h-9 rounded-full bg-surface-container/15 text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-primary">Quiz IA &amp; OCR</h1>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-accent text-on-accent font-title text-label-sm">MMI 2</span>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Import numérique & Scan OCR -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div>
+          <h2 class="font-title text-title-md text-primary">Importer ou scanner un cours</h2>
+          <p class="text-body-sm text-on-surface-variant">PDF, Word (.docx), PowerPoint (.pptx) ou photo d&#39;un support papier.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="cursor-pointer p-gutter-md rounded-md border border-dashed border-secondary bg-secondary-container/40 flex flex-col items-center gap-1 text-center">
+            <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">upload_file</span>
+            <span class="font-title text-label-sm text-primary">Importer fichier</span>
+            <span class="text-body-sm text-on-surface-variant">PDF, Word, PPT</span>
+            <input id="course-file-input" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx" class="hidden">
+          </label>
+          <button id="scan-ocr-btn" type="button" class="p-gutter-md rounded-md border border-dashed border-accent bg-accent-container/60 flex flex-col items-center gap-1 text-center">
+            <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">document_scanner</span>
+            <span class="font-title text-label-sm text-primary">Scanner (OCR)</span>
+            <span class="text-body-sm text-on-surface-variant">Support papier</span>
+          </button>
+        </div>
+
+        <!-- Adaptateur OCR / IA clairement identifié -->
+        <div id="ocr-preview-box" class="hidden p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span id="ocr-source-name" class="font-title text-label-lg text-primary">Support extrait</span>
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm">Adaptateur démo OCR</span>
+          </div>
+          <p id="ocr-extracted-text" class="text-body-sm text-on-surface"></p>
+          <label class="flex items-center gap-2 text-body-sm text-primary">
+            <input id="share-promo-toggle" type="checkbox" checked class="rounded text-primary">
+            <span>Mutualiser automatiquement avec la promotion <strong>MMI 2</strong></span>
+          </label>
+          <button id="generate-ai-quiz-btn" type="button" class="w-full py-2.5 rounded-full bg-accent text-on-accent font-title text-label-lg hover:opacity-95">
+            Générer le quiz fidèle au cours
+          </button>
+        </div>
+      </section>
+
+      <!-- Résultat génération IA -->
+      <section id="generated-quiz-preview" class="hidden bg-surface-container border border-success/40 rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-primary">Quiz généré (20 questions)</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">En attente de validation</span>
+        </div>
+        <p class="text-body-sm text-on-surface-variant">Basé exclusivement sur les notions extraites du support. Partagé avec MMI 2 sans badge officiel tant qu&#39;un délégué ou enseignant ne l&#39;a pas validé.</p>
+        <a href="../espace-revision-quiz/EspaceRevisionQuiz.html" class="inline-flex items-center justify-center gap-1 py-2 rounded-full bg-primary text-on-primary font-title text-label-lg">
+          <span>Lancer ce quiz</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+        </a>
+      </section>
+
+      <!-- Mutualisation par promotion & Validation -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-md text-primary">Cours mutualisés — MMI 2</h2>
+          <button id="toggle-delegate-mode" type="button" class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-primary font-title text-label-sm">
+            Mode Délégué : <span id="delegate-status">Off</span>
+          </button>
+        </div>
+
+        <div id="shared-courses-list" class="flex flex-col gap-gutter-sm">
+          <!-- Injecté par JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation inférieure Mobile -->
+    <nav aria-label="Navigation mobile" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-around z-30">
+      <a href="../tableau-de-bord-etudiant/TableauDeBordEtudiant.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span>Accueil</span>
+      </a>
+      <a href="../espace-revision-quiz/EspaceRevisionQuiz.html" class="flex flex-col items-center gap-0.5 text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">quiz</span>
+        <span>Quiz</span>
+      </a>
+      <a href="../messagerie-communautes/MessagerieCommunautes.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">chat</span>
+        <span>Messages</span>
+      </a>
+      <a href="../reels-rattrapage/ReelsRattrapage.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">smart_display</span>
+        <span>Reels</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const storage = {
+        get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
+        set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      };
+
+      let delegateMode = false;
+      let SHARED = storage.get("oria_shared_courses", [
+        {
+          id: "c1",
+          titre: "Dév. Web — Ch. 3 Architecture MVC",
+          auteur: "Tchamba N. (MMI 2)",
+          date: "Aujourd'hui",
+          verifie: true,
+          signale: false
+        },
+        {
+          id: "c2",
+          titre: "Infographie — Ch. 4 Colorimétrie CMJN",
+          auteur: "Aïcha B. (MMI 2)",
+          date: "Hier",
+          verifie: false,
+          signale: false
+        }
+      ]);
+
+      function showExtraction(name, text) {
+        document.getElementById("ocr-source-name").textContent = name;
+        document.getElementById("ocr-extracted-text").textContent = text;
+        document.getElementById("ocr-preview-box").classList.remove("hidden");
+      }
+
+      document.getElementById("course-file-input").addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        showExtraction(f.name, "Texte extrait du support importé : Concepts de séparation des responsabilités, routage HTTP, requêtes paramétrées et bonnes pratiques d'accessibilité.");
+      });
+
+      document.getElementById("scan-ocr-btn").addEventListener("click", () => {
+        showExtraction("Scan_Caméra_Cours_MMI2.jpg", "OCR (adaptateur démo) : « Chapitre 5 — Sécurité des applications web : validation des entrées, protection CSRF et gestion des sessions utilisateurs. »");
+      });
+
+      document.getElementById("generate-ai-quiz-btn").addEventListener("click", () => {
+        const title = document.getElementById("ocr-source-name").textContent;
+        if (document.getElementById("share-promo-toggle").checked) {
+          SHARED.unshift({
+            id: "c_" + Date.now(),
+            titre: title.replace(/\.(pdf|docx|pptx|jpg)$/i, ""),
+            auteur: "Tchamba N. (MMI 2)",
+            date: "À l'instant",
+            verifie: false,
+            signale: false
+          });
+          storage.set("oria_shared_courses", SHARED);
+          renderShared();
+        }
+        document.getElementById("generated-quiz-preview").classList.remove("hidden");
+      });
+
+      document.getElementById("toggle-delegate-mode").addEventListener("click", () => {
+        delegateMode = !delegateMode;
+        document.getElementById("delegate-status").textContent = delegateMode ? "On" : "Off";
+        renderShared();
+      });
+
+      function renderShared() {
+        const list = document.getElementById("shared-courses-list");
+        list.innerHTML = SHARED.map(c => `
+          <article class="p-gutter-md rounded-md border border-outline-variant bg-surface-container-low flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-title text-label-lg text-primary">${c.titre}</h3>
+              ${c.verifie
+                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm shrink-0"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>Cours officiel vérifié</span>`
+                : `<span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm shrink-0">Non vérifié</span>`
+              }
+            </div>
+            <p class="text-body-sm text-on-surface-variant">Partagé par ${c.auteur} • ${c.date}</p>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-2">
+                ${delegateMode && !c.verifie ? `<button type="button" data-val-id="${c.id}" class="val-btn px-2.5 py-1 rounded-full bg-success text-on-success text-label-sm font-title">Valider (Délégué)</button>` : ""}
+                <button type="button" data-rep-id="${c.id}" class="rep-btn text-label-sm text-on-surface-variant underline">${c.signale ? "Signalé" : "Signaler"}</button>
+              </div>
+              <a href="../espace-revision-quiz/EspaceRevisionQuiz.html" class="text-label-sm font-title text-primary underline">Réviser</a>
+            </div>
+          </article>
+        `).join("");
+
+        list.querySelectorAll(".val-btn").forEach(b => {
+          b.addEventListener("click", () => {
+            const item = SHARED.find(x => x.id === b.dataset.valId);
+            if (item) { item.verifie = true; storage.set("oria_shared_courses", SHARED); renderShared(); }
+          });
+        });
+
+        list.querySelectorAll(".rep-btn").forEach(b => {
+          b.addEventListener("click", () => {
+            const item = SHARED.find(x => x.id === b.dataset.repId);
+            if (item) { item.signale = true; storage.set("oria_shared_courses", SHARED); renderShared(); }
+          });
+        });
+      }
+
+      renderShared();
+    })();
+  </script>
+
+
+</body></html>

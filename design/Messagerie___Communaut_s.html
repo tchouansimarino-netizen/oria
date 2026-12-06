@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORIA — Messagerie Structurée &amp; Communautés</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a038fba949febd35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A2B4B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#1A2B4B',
+        'accent': '#EB8334',
+        'on-accent': '#1A2B4B',
+        'accent-container': '#FFEDE4',
+        'on-accent-container': '#512400',
+        'peach': '#F8CBAB',
+        'on-peach': '#1A2B4B',
+        'secondary': '#1A78D2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FF',
+        'on-secondary-container': '#00315E',
+        'surface': '#F5F7FA',
+        'on-surface': '#202938',
+        'on-surface-variant': '#4E5E81',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F0F4FA',
+        'surface-container-high': '#E4E8F0',
+        'outline': '#C5C6CF',
+        'outline-variant': '#E1E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'quote': ['"Lora"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'quote-lg': ['18px', { lineHeight: '28px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Lora:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../tableau-de-bord-etudiant/TableauDeBordEtudiant.html" aria-label="Retour" class="w-9 h-9 rounded-full bg-surface-container/15 text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-primary">Messagerie IUT</h1>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-peach text-on-peach font-title text-label-sm">2 niveaux</span>
+    </header>
+
+    <!-- Onglets Niveau 1 / Niveau 2 -->
+    <div role="tablist" aria-label="Hiérarchie messagerie" class="bg-surface-container border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+      <button role="tab" id="tab-lvl1" class="flex-1 py-2 rounded-md bg-primary text-on-primary font-title text-label-sm">
+        Niveau 1 : Départements
+      </button>
+      <button role="tab" id="tab-lvl2" class="flex-1 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low font-title text-label-sm">
+        Niveau 2 : Filières &amp; Niveaux
+      </button>
+    </div>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Liste des canaux (Niveau 1 ou Niveau 2) -->
+      <section id="channels-section" class="flex flex-col gap-gutter-sm">
+        <!-- Injecté par JS -->
+      </section>
+
+      <!-- Fil de discussion actif -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+          <div>
+            <h2 id="active-room-title" class="font-title text-title-md text-primary">MMI Niveau 2</h2>
+            <p id="active-room-meta" class="text-body-sm text-on-surface-variant">Département Teco • 142 membres • Admin : Délégué MMI 2</p>
+          </div>
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">admin_panel_settings</span>
+        </div>
+
+        <div id="messages-feed" class="flex flex-col gap-gutter-sm max-h-60 overflow-y-auto py-gutter-xs">
+          <!-- Injecté par JS -->
+        </div>
+
+        <form id="chat-form" class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <button id="attach-doc-btn" type="button" aria-label="Partager un document" class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">attach_file</span>
+          </button>
+          <input id="chat-input" type="text" placeholder="Écrire un message au groupe..." class="flex-1 rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-2 text-body-sm text-on-surface">
+          <button type="submit" aria-label="Envoyer" class="w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">send</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <nav aria-label="Navigation mobile" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-around z-30">
+      <a href="../tableau-de-bord-etudiant/TableauDeBordEtudiant.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span>Accueil</span>
+      </a>
+      <a href="../generateur-quiz-ia/GenerateurQuizIA.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">document_scanner</span>
+        <span>Quiz IA</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">chat</span>
+        <span>Messages</span>
+      </a>
+      <a href="../reels-rattrapage/ReelsRattrapage.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">smart_display</span>
+        <span>Reels</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const storage = {
+        get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
+        set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      };
+
+      const ROOMS_LVL1 = [
+        { id: "comm_teco", name: "Communauté Département Teco", meta: "2 400 membres • MMI, Teco, CNV", unread: 3 },
+        { id: "comm_glt", name: "Communauté Département GLT", meta: "2 100 membres • Niveaux 1 à 3", unread: 1 },
+        { id: "comm_gi", name: "Communauté Département GI", meta: "1 950 membres • Génie Logiciel & Réseaux", unread: 0 }
+      ];
+
+      const ROOMS_LVL2 = [
+        { id: "mmi2", name: "MMI Niveau 2", meta: "Département Teco • 142 membres", unread: 4 },
+        { id: "mmi1", name: "MMI Niveau 1", meta: "Département Teco • 168 membres", unread: 0 },
+        { id: "glt2", name: "GLT Niveau 2", meta: "Département GLT • 190 membres", unread: 2 },
+        { id: "teco2", name: "Teco Niveau 2", meta: "Département Teco • 155 membres", unread: 0 }
+      ];
+
+      let activeLevel = 1;
+      let activeRoom = ROOMS_LVL2[0];
+      let messagesByRoom = storage.get("oria_chat_msgs", {
+        comm_teco: [
+          { sender: "Admin Teco", text: "Rappel : jeudi est la journée polo officiel du département Teco.", time: "08:30", me: false }
+        ],
+        mmi2: [
+          { sender: "Délégué MMI 2", text: "Le support PDF du chapitre 3 de Dév. Web est disponible et vérifié dans Quiz IA.", time: "10:15", me: false },
+          { sender: "Aïcha B.", text: "Merci ! J'ai aussi partagé les consignes du CC d'Infographie.", time: "10:18", me: false }
+        ]
+      });
+
+      function renderRooms() {
+        const list = activeLevel === 1 ? ROOMS_LVL1 : ROOMS_LVL2;
+        const container = document.getElementById("channels-section");
+        container.innerHTML = list.map(r => {
+          const isAct = activeRoom.id === r.id;
+          return `
+            <button type="button" data-room="${r.id}" class="room-btn w-full text-left p-gutter-sm rounded-md border ${isAct ? "border-secondary bg-secondary-container" : "border-outline-variant bg-surface-container"} flex items-center justify-between gap-2">
+              <div>
+                <div class="font-title text-label-lg text-primary">${r.name}</div>
+                <div class="text-body-sm text-on-surface-variant">${r.meta}</div>
+              </div>
+              ${r.unread ? `<span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-title text-label-sm">${r.unread}</span>` : ""}
+            </button>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".room-btn").forEach(b => {
+          b.addEventListener("click", () => {
+            activeRoom = list.find(x => x.id === b.dataset.room);
+            activeRoom.unread = 0;
+            renderRooms();
+            renderMessages();
+          });
+        });
+      }
+
+      function renderMessages() {
+        document.getElementById("active-room-title").textContent = activeRoom.name;
+        document.getElementById("active-room-meta").textContent = activeRoom.meta;
+        const msgs = messagesByRoom[activeRoom.id] || [
+          { sender: "Système ORIA", text: `Bienvenue dans le groupe ${activeRoom.name}.`, time: "09:00", me: false }
+        ];
+        const feed = document.getElementById("messages-feed");
+        feed.innerHTML = msgs.map(m => `
+          <div class="p-gutter-sm rounded-md ${m.me ? "bg-primary text-on-primary self-end max-w-[85%]" : "bg-surface-container-low text-on-surface self-start max-w-[85%]"}">
+            <div class="text-label-sm font-semibold ${m.me ? "text-peach" : "text-primary"}">${m.sender} • ${m.time}</div>
+            <div class="text-body-sm">${m.text}</div>
+          </div>
+        `).join("");
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      document.getElementById("chat-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("chat-input");
+        const txt = inp.value.trim();
+        if (!txt) return;
+        if (!messagesByRoom[activeRoom.id]) messagesByRoom[activeRoom.id] = [];
+        messagesByRoom[activeRoom.id].push({ sender: "Tchamba (Moi)", text: txt, time: "Maintenant", me: true });
+        storage.set("oria_chat_msgs", messagesByRoom);
+        inp.value = "";
+        renderMessages();
+      });
+
+      document.getElementById("attach-doc-btn").addEventListener("click", () => {
+        if (!messagesByRoom[activeRoom.id]) messagesByRoom[activeRoom.id] = [];
+        messagesByRoom[activeRoom.id].push({ sender: "Tchamba (Moi)", text: "Document partagé : Fiche_Revision_MVC_MMI2.pdf", time: "Maintenant", me: true });
+        storage.set("oria_chat_msgs", messagesByRoom);
+        renderMessages();
+      });
+
+      const t1 = document.getElementById("tab-lvl1");
+      const t2 = document.getElementById("tab-lvl2");
+      t1.addEventListener("click", () => {
+        activeLevel = 1; activeRoom = ROOMS_LVL1[0];
+        t1.className = "flex-1 py-2 rounded-md bg-primary text-on-primary font-title text-label-sm";
+        t2.className = "flex-1 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low font-title text-label-sm";
+        renderRooms(); renderMessages();
+      });
+      t2.addEventListener("click", () => {
+        activeLevel = 2; activeRoom = ROOMS_LVL2[0];
+        t2.className = "flex-1 py-2 rounded-md bg-primary text-on-primary font-title text-label-sm";
+        t1.className = "flex-1 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low font-title text-label-sm";
+        renderRooms(); renderMessages();
+      });
+
+      renderRooms();
+      renderMessages();
+    })();
+  </script>
+
+
+</body></html>

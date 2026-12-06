@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORIA — Reels &amp; Rattrapage du Jour</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a038fba949febd35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A2B4B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#1A2B4B',
+        'accent': '#EB8334',
+        'on-accent': '#1A2B4B',
+        'accent-container': '#FFEDE4',
+        'on-accent-container': '#512400',
+        'peach': '#F8CBAB',
+        'on-peach': '#1A2B4B',
+        'secondary': '#1A78D2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FF',
+        'on-secondary-container': '#00315E',
+        'surface': '#F5F7FA',
+        'on-surface': '#202938',
+        'on-surface-variant': '#4E5E81',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F0F4FA',
+        'surface-container-high': '#E4E8F0',
+        'outline': '#C5C6CF',
+        'outline-variant': '#E1E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'quote': ['"Lora"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'quote-lg': ['18px', { lineHeight: '28px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Lora:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-accent text-[22px]" aria-hidden="true">local_fire_department</span>
+        <h1 class="font-headline text-headline-md text-on-primary">Reels &amp; Rattrapage</h1>
+      </div>
+      <div class="inline-flex bg-surface-container/15 rounded-full p-0.5">
+        <button id="btn-feed" type="button" class="px-3 py-1 rounded-full bg-accent text-on-accent font-title text-label-sm">Flux</button>
+        <button id="btn-catchup" type="button" class="px-3 py-1 rounded-full text-on-primary font-title text-label-sm">Rattrapage</button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Vue Flux Vertical Reels -->
+      <section id="reels-feed-view" class="flex flex-col gap-gutter-md">
+        <div class="relative rounded-xl overflow-hidden border border-outline-variant bg-primary text-on-primary shadow-md">
+          <img id="reel-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAP7bsEr78eNBPlKFxJOxV8uHPtf9Lel_nVpD-fbMPX6vAenShFV1qYu0Cx94PvSBtOvBTOphb1t4cSqLN6qSgjPBWbh_gNtu9NE03s0UuAa-ZO9opC7z5ttkqeoCMNdKNNFaACYdI0Wv4H8wEFEViQF1O8iqqQS9oXF-gWMEIVCKM0OlhqXVK1HPbTmJRIm5H6YNiVSWvLvXJYpQ05yoL1m32mUjMQDnDkkyCxTWbQgWBEnZQ3yAed" alt="Astuces pour réussir vos examens à l&#39;IUT" class="w-full h-96 object-cover" data-stitch-original-src="5af20c026b27791a===../../images/reel_exam_tips.jpg">
+          <div class="absolute inset-0 bg-primary/35 flex flex-col justify-between p-gutter-md">
+            <div class="flex items-center justify-between">
+              <span id="reel-tag" class="px-2.5 py-1 rounded-full bg-primary/80 text-on-primary font-title text-label-sm">MMI • Révisions</span>
+              <button id="reel-play-btn" type="button" aria-label="Lecture / Pause" class="w-10 h-10 rounded-full bg-surface-container/90 text-primary flex items-center justify-center">
+                <span id="reel-play-icon" class="material-symbols-outlined text-[24px]">play_arrow</span>
+              </button>
+            </div>
+
+            <div class="flex items-end justify-between gap-gutter-md">
+              <div class="bg-primary/85 rounded-lg p-gutter-sm flex-1">
+                <h2 id="reel-title" class="font-title text-title-md text-on-primary">Les astuces pour réussir vos examens à l&#39;IUT</h2>
+                <p id="reel-author" class="text-body-sm text-peach">@aicha_mmi2 • Département Teco</p>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-sm">
+                <button id="reel-like-btn" type="button" class="flex flex-col items-center gap-1 text-on-primary">
+                  <span class="w-10 h-10 rounded-full bg-primary/85 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]">favorite</span>
+                  </span>
+                  <span id="reel-likes" class="px-2 py-0.5 rounded-full bg-primary/85 text-label-sm tabular-nums">2.4k</span>
+                </button>
+                <button id="reel-share-btn" type="button" class="flex flex-col items-center gap-1 text-on-primary">
+                  <span class="w-10 h-10 rounded-full bg-primary/85 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]">share</span>
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary/85 text-label-sm">Partager</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <button id="reel-prev-btn" type="button" class="flex-1 py-2 rounded-full border border-outline-variant bg-surface-container text-primary font-title text-label-lg">
+            Vidéo précédente
+          </button>
+          <button id="reel-next-btn" type="button" class="flex-1 py-2 rounded-full bg-accent text-on-accent font-title text-label-lg">
+            Vidéo suivante
+          </button>
+        </div>
+      </section>
+
+      <!-- Vue Rattrapage du jour (Historique organisé par date) -->
+      <section id="catchup-view" class="hidden flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-lg bg-peach text-on-peach flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-md text-primary">Rattrapage du jour</h2>
+            <p class="text-body-sm text-primary">Retrouvez toutes les vidéos consultées aujourd&#39;hui.</p>
+          </div>
+          <span id="catchup-count" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-title text-label-sm tabular-nums">2 vues</span>
+        </div>
+
+        <div id="catchup-list" class="flex flex-col gap-gutter-sm">
+          <!-- Injecté par JS -->
+        </div>
+      </section>
+    </main>
+
+    <nav aria-label="Navigation mobile" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-around z-30">
+      <a href="../tableau-de-bord-etudiant/TableauDeBordEtudiant.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span>Accueil</span>
+      </a>
+      <a href="../generateur-quiz-ia/GenerateurQuizIA.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">document_scanner</span>
+        <span>Quiz IA</span>
+      </a>
+      <a href="../messagerie-communautes/MessagerieCommunautes.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">chat</span>
+        <span>Messages</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">smart_display</span>
+        <span>Reels</span>
+      </a>
+    </nav>
+  </div>
+
+  <script data-stitch-original-script="5af20c026b27791a===../../images/reel_exam_tips.jpg|||12cd2f6175ac5740===../../images/reel_campus_coding.jpg">
+    (function () {
+      const REELS = [
+        {
+          id: "r1",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrAP7bsEr78eNBPlKFxJOxV8uHPtf9Lel_nVpD-fbMPX6vAenShFV1qYu0Cx94PvSBtOvBTOphb1t4cSqLN6qSgjPBWbh_gNtu9NE03s0UuAa-ZO9opC7z5ttkqeoCMNdKNNFaACYdI0Wv4H8wEFEViQF1O8iqqQS9oXF-gWMEIVCKM0OlhqXVK1HPbTmJRIm5H6YNiVSWvLvXJYpQ05yoL1m32mUjMQDnDkkyCxTWbQgWBEnZQ3yAed",
+          tag: "MMI • Révisions",
+          title: "Les astuces pour réussir vos examens à l'IUT",
+          author: "@aicha_mmi2 • Département Teco",
+          likes: 2410,
+          date: "Aujourd'hui • 14:20"
+        },
+        {
+          id: "r2",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrDmUOhYWdcNIq87j5HrQhXwvG4FMTL_veBkBr7UeTyXm-PVPOLQRMWgT4caCsE66nDhPGM6LZ3pvUczYKwBR7qlgkWZH4OwT8qOBHxp7R5QhXJJm9SCHyxfdYRTp4LEd6GjzlSCuIdPvvABnc46zo_QeDulih9Rwj0bOE2vSfRQQUB6thpcwNYBJVjS1d0EuDQqUjvMBcE9UrzLJJrFbPRmG54oqL7JoBGcExTpPdTxMdBmE8wHsX8OM6tanQ",
+          tag: "GI • Projet Tech",
+          title: "Démo : Déployer une API étudiante en 5 minutes",
+          author: "@tchamba_dev • Département GI",
+          likes: 1850,
+          date: "Aujourd'hui • 11:05"
+        }
+      ];
+
+      let idx = 0;
+      let playing = false;
+      const viewedIds = new Set(["r1"]);
+
+      function renderReel() {
+        const r = REELS[idx];
+        viewedIds.add(r.id);
+        document.getElementById("reel-img").src = r.img;
+        document.getElementById("reel-tag").textContent = r.tag;
+        document.getElementById("reel-title").textContent = r.title;
+        document.getElementById("reel-author").textContent = r.author;
+        document.getElementById("reel-likes").textContent = r.likes >= 1000 ? (r.likes / 1000).toFixed(1) + "k" : r.likes;
+        renderCatchup();
+      }
+
+      function renderCatchup() {
+        const items = REELS.filter(r => viewedIds.has(r.id));
+        document.getElementById("catchup-count").textContent = `${items.length} vue(s)`;
+        document.getElementById("catchup-list").innerHTML = items.map(r => `
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-sm flex items-center gap-gutter-md">
+            <img src="${r.img}" alt="${r.title}" class="w-16 h-20 object-cover rounded-md shrink-0">
+            <div class="flex-1">
+              <span class="text-label-sm text-primary font-semibold">${r.date}</span>
+              <h3 class="font-title text-label-lg text-primary">${r.title}</h3>
+              <p class="text-body-sm text-on-surface-variant">${r.author}</p>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      document.getElementById("reel-play-btn").addEventListener("click", () => {
+        playing = !playing;
+        document.getElementById("reel-play-icon").textContent = playing ? "pause" : "play_arrow";
+      });
+      document.getElementById("reel-like-btn").addEventListener("click", () => {
+        REELS[idx].likes++;
+        renderReel();
+      });
+      document.getElementById("reel-next-btn").addEventListener("click", () => {
+        idx = (idx + 1) % REELS.length;
+        renderReel();
+      });
+      document.getElementById("reel-prev-btn").addEventListener("click", () => {
+        idx = (idx - 1 + REELS.length) % REELS.length;
+        renderReel();
+      });
+
+      const btnFeed = document.getElementById("btn-feed");
+      const btnCatch = document.getElementById("btn-catchup");
+      const vFeed = document.getElementById("reels-feed-view");
+      const vCatch = document.getElementById("catchup-view");
+
+      btnFeed.addEventListener("click", () => {
+        btnFeed.className = "px-3 py-1 rounded-full bg-accent text-on-accent font-title text-label-sm";
+        btnCatch.className = "px-3 py-1 rounded-full text-on-primary font-title text-label-sm";
+        vFeed.classList.remove("hidden");
+        vCatch.classList.add("hidden");
+        vCatch.classList.remove("flex");
+      });
+
+      btnCatch.addEventListener("click", () => {
+        btnCatch.className = "px-3 py-1 rounded-full bg-accent text-on-accent font-title text-label-sm";
+        btnFeed.className = "px-3 py-1 rounded-full text-on-primary font-title text-label-sm";
+        vFeed.classList.add("hidden");
+        vCatch.classList.remove("hidden");
+        vCatch.classList.add("flex");
+      });
+
+      renderReel();
+    })();
+  </script>
+
+
+</body></html>

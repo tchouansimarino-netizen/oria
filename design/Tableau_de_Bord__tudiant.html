@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORIA — Tableau de Bord Étudiant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a038fba949febd35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A2B4B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#1A2B4B',
+        'accent': '#EB8334',
+        'on-accent': '#1A2B4B',
+        'accent-container': '#FFEDE4',
+        'on-accent-container': '#512400',
+        'peach': '#F8CBAB',
+        'on-peach': '#1A2B4B',
+        'secondary': '#1A78D2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FF',
+        'on-secondary-container': '#00315E',
+        'surface': '#F5F7FA',
+        'on-surface': '#202938',
+        'on-surface-variant': '#4E5E81',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F0F4FA',
+        'surface-container-high': '#E4E8F0',
+        'outline': '#C5C6CF',
+        'outline-variant': '#E1E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'quote': ['"Lora"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'quote-lg': ['18px', { lineHeight: '28px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Lora:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <!-- En-tête Mobile ORIA -->
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="32" height="32" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect x="22" y="2" width="28" height="28" rx="4" transform="rotate(45 22 2)" fill="#1A2B4B" stroke="#EB8334" stroke-width="2.5"></rect>
+          <circle cx="22" cy="22" r="6.5" stroke="#FFFFFF" stroke-width="3"></circle>
+        </svg>
+        <span class="font-display text-headline-md text-on-primary">ORIA</span>
+        <span class="px-2 py-0.5 rounded-sm bg-accent text-on-accent font-title text-label-sm font-bold">IUT</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Notifications" class="w-9 h-9 rounded-full bg-surface-container/15 text-on-primary flex items-center justify-center relative">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-accent"></span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJMHx5JY5rooUbBQx03AlzxvWjFKUFt7V5tZIZFZmh_Ik07r7nZ3pSvQNaEeqMkij2w_aoUmMlIkaCcsTE3EI3af7PLCsvHQ8rVTM8QbzjvNJa4d_msMMoGjhhyCN22EYrTlEEfGJywo5Nxr2VyxOHzsiVufhCcIQqAMTSGu-iysfdsBrQiseZeACzL_U1I8HJwEsYyW4FI3X9wWPltZFEIayhK0TeZLXHenVwWdP3Qk2ituJSPsfYKg" alt="Photo de Tchamba Ngassa" class="w-9 h-9 rounded-full object-cover border border-peach" data-stitch-original-src="362ee765d37d07d0===../../images/avatar_tchamba.jpg">
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Identité étudiant -->
+      <section class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h1 class="font-headline text-headline-lg text-primary">Bonjour, Tchamba !</h1>
+          <p class="text-body-sm text-on-surface-variant">Département Teco • Filière MMI • Niveau 2</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-title text-label-sm">MMI 2</span>
+      </section>
+
+      <!-- Carte Progression Académique -->
+      <section class="bg-primary text-on-primary rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-on-primary">Ton tableau de bord</h2>
+            <p class="text-body-sm text-on-primary/80">Niveau : MMI 2 • Session 2026</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-success text-on-success text-label-sm font-medium">En cours</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+            <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="40" stroke="#364768" stroke-width="10" fill="none"></circle>
+              <circle cx="50" cy="50" r="40" stroke="#1A78D2" stroke-width="10" fill="none" stroke-dasharray="251.2" stroke-dashoffset="55" stroke-linecap="round"></circle>
+            </svg>
+            <span class="absolute font-display text-headline-md text-on-primary tabular-nums">78%</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-title text-title-md text-on-primary">Prêt pour le CC</span>
+            <span class="text-body-sm text-peach font-medium">+2% cette semaine</span>
+            <span class="text-body-sm text-on-primary/80">14 quiz complétés ce mois</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rappel Dress Code du jour -->
+      <section class="bg-peach text-on-peach rounded-lg p-gutter-md flex items-center gap-gutter-md">
+        <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">checkroom</span>
+        </div>
+        <div class="flex-1">
+          <h2 class="font-title text-title-md text-primary">Rappel Dress Code</h2>
+          <p id="daily-dress-text" class="text-body-sm text-primary">Aujourd&#39;hui : tenue de ville responsable (T-shirt blanc et jean sobre).</p>
+        </div>
+      </section>
+
+      <!-- Graphique d'évolution des résultats -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-primary">Évolution des résultats</h2>
+          <select id="chart-filter" aria-label="Filtrer par matière" class="rounded-md border border-outline-variant bg-surface-container-low px-2.5 py-1 text-body-sm text-primary">
+            <option value="all">Toutes matières</option>
+            <option value="web">Dév. Web</option>
+            <option value="info">Infographie</option>
+            <option value="cm">Community Mgmt</option>
+          </select>
+        </div>
+        <div class="w-full h-32 flex items-end justify-between gap-gutter-sm pt-gutter-md px-gutter-xs" id="perf-chart">
+          <!-- Barres injectées par JS -->
+        </div>
+      </section>
+
+      <!-- Tes notes récentes -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-primary">Tes notes récentes</h2>
+          <span class="text-label-sm text-primary font-medium">Semestre 3</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-sm text-center flex flex-col gap-0.5">
+            <span class="font-display text-headline-md text-primary tabular-nums">16/20</span>
+            <span class="text-body-sm text-on-surface-variant">Infographie</span>
+          </article>
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-sm text-center flex flex-col gap-0.5">
+            <span class="font-display text-headline-md text-primary tabular-nums">15/20</span>
+            <span class="text-body-sm text-on-surface-variant">Dév. Web</span>
+          </article>
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-sm text-center flex flex-col gap-0.5">
+            <span class="font-display text-headline-md text-primary tabular-nums">17/20</span>
+            <span class="text-body-sm text-on-surface-variant">CM Digital</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Matières à réviser & Prochains contrôles -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-primary">Prochains contrôles &amp; révisions</h2>
+        <div class="flex items-center justify-between p-gutter-sm rounded-md bg-surface-container-low">
+          <div>
+            <p class="font-title text-label-lg text-primary">CC Développement Web</p>
+            <p class="text-body-sm text-on-surface-variant">Jeudi 10 Déc. • Chapitre 3 à réviser</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container text-label-sm font-medium">J-4</span>
+        </div>
+        <div class="flex items-center justify-between p-gutter-sm rounded-md bg-surface-container-low">
+          <div>
+            <p class="font-title text-label-lg text-primary">CC Infographie Vectorielle</p>
+            <p class="text-body-sm text-on-surface-variant">Lundi 14 Déc. • Chapitres 1 à 4</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-medium">J-8</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation inférieure Mobile -->
+    <nav aria-label="Navigation mobile" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-around z-30">
+      <a href="#" class="flex flex-col items-center gap-0.5 text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span>Accueil</span>
+      </a>
+      <a href="../espace-revision-quiz/EspaceRevisionQuiz.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">quiz</span>
+        <span>Quiz</span>
+      </a>
+      <a href="../annuaire-departements-equipes/AnnuaireDepartementsEquipes.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">groups</span>
+        <span>Communauté</span>
+      </a>
+      <a href="../portail-orientation/PortailOrientation.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">explore</span>
+        <span>Portail</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const DRESS = {
+        1: "Lundi : Tenue de rigueur — Veste obligatoire.",
+        2: "Mardi : Tenue responsable — Chemise habillée et pantalon classique.",
+        3: "Mercredi : Tenue traditionnelle — Valorisation culturelle.",
+        4: "Jeudi : Tenue d'appartenance — Polo officiel du département Teco.",
+        5: "Vendredi : Tenue de ville responsable — T-shirt blanc et jean sobre."
+      };
+      const d = new Date().getDay();
+      const key = (d >= 1 && d <= 5) ? d : 5;
+      document.getElementById("daily-dress-text").textContent = DRESS[key];
+
+      const DATA = {
+        all: [
+          { lbl: "S1", val: 62 },
+          { lbl: "S2", val: 68 },
+          { lbl: "S3", val: 71 },
+          { lbl: "S4", val: 74 },
+          { lbl: "S5", val: 78 }
+        ],
+        web: [
+          { lbl: "S1", val: 58 },
+          { lbl: "S2", val: 65 },
+          { lbl: "S3", val: 70 },
+          { lbl: "S4", val: 72 },
+          { lbl: "S5", val: 75 }
+        ],
+        info: [
+          { lbl: "S1", val: 70 },
+          { lbl: "S2", val: 74 },
+          { lbl: "S3", val: 76 },
+          { lbl: "S4", val: 80 },
+          { lbl: "S5", val: 82 }
+        ],
+        cm: [
+          { lbl: "S1", val: 66 },
+          { lbl: "S2", val: 72 },
+          { lbl: "S3", val: 78 },
+          { lbl: "S4", val: 81 },
+          { lbl: "S5", val: 85 }
+        ]
+      };
+
+      function renderChart(filter) {
+        const rows = DATA[filter] || DATA.all;
+        const container = document.getElementById("perf-chart");
+        container.innerHTML = rows.map(r => `
+          <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+            <span class="text-label-sm text-primary tabular-nums">${r.val}%</span>
+            <div class="w-full max-w-[36px] rounded-t-md bg-secondary" style="height: ${r.val}%;"></div>
+            <span class="text-label-sm text-on-surface-variant">${r.lbl}</span>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("chart-filter").addEventListener("change", (e) => renderChart(e.target.value));
+      renderChart("all");
+    })();
+  </script>
+
+
+</body></html>

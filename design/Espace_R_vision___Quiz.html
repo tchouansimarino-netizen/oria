@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORIA — Espace Révision &amp; Quiz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a038fba949febd35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A2B4B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#1A2B4B',
+        'accent': '#EB8334',
+        'on-accent': '#1A2B4B',
+        'accent-container': '#FFEDE4',
+        'on-accent-container': '#512400',
+        'peach': '#F8CBAB',
+        'on-peach': '#1A2B4B',
+        'secondary': '#1A78D2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FF',
+        'on-secondary-container': '#00315E',
+        'surface': '#F5F7FA',
+        'on-surface': '#202938',
+        'on-surface-variant': '#4E5E81',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F0F4FA',
+        'surface-container-high': '#E4E8F0',
+        'outline': '#C5C6CF',
+        'outline-variant': '#E1E2EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'quote': ['"Lora"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'quote-lg': ['18px', { lineHeight: '28px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Lora:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <!-- En-tête Contextuel Quiz -->
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../tableau-de-bord-etudiant/TableauDeBordEtudiant.html" aria-label="Retour au tableau de bord" class="w-9 h-9 rounded-full bg-surface-container/15 text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-primary">Quiz &amp; Cours</h1>
+      </div>
+      <span class="material-symbols-outlined text-peach text-[24px]" aria-hidden="true">school</span>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Navigation en 3 étapes : Filière -> Matière -> Chapitre -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="text-label-sm text-primary font-medium">1. Département &amp; Filière</span>
+          <select id="sel-filiere" class="rounded-md border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md text-primary">
+            <option value="mmi2">Teco — MMI Niveau 2</option>
+            <option value="glt2">GLT — Génie Logistique Niveau 2</option>
+            <option value="gi2">GI — Génie Logiciel Niveau 2</option>
+          </select>
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-primary font-medium">2. Matière</span>
+            <select id="sel-matiere" class="rounded-md border border-outline-variant bg-surface-container-low px-3 py-2 text-body-sm text-primary">
+              <option value="web">Développement Web</option>
+              <option value="info">Infographie</option>
+              <option value="cm">Community Mgmt</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-primary font-medium">3. Chapitre</span>
+            <select id="sel-chapitre" class="rounded-md border border-outline-variant bg-surface-container-low px-3 py-2 text-body-sm text-primary">
+              <option value="ch3">Ch. 3 : Frameworks</option>
+              <option value="ch2">Ch. 2 : Architecture</option>
+              <option value="ch1">Ch. 1 : Bases HTML/CSS</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Zone Quiz Interactif (20 questions) -->
+      <section id="quiz-card" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="quiz-counter" class="font-title text-title-md text-primary tabular-nums">Question 1 / 20</span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-primary font-title text-label-sm tabular-nums">
+            <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">timer</span>
+            <span id="quiz-timer">19:45</span>
+          </span>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+          <div id="quiz-progress" class="h-full bg-success rounded-full transition-all duration-state-change" style="width: 5%;"></div>
+        </div>
+
+        <div id="quiz-body" class="flex flex-col gap-gutter-md">
+          <!-- Injecté par JS -->
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <button id="quiz-prev" type="button" class="px-gutter-md py-2.5 rounded-full border border-outline-variant text-primary font-title text-label-lg disabled:bg-surface-container-low disabled:text-on-surface-variant disabled:cursor-not-allowed" disabled>
+            Précédent
+          </button>
+          <button id="quiz-next" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-accent text-on-accent font-title text-label-lg hover:opacity-95">
+            <span>Suivant</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Historique des résultats -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-primary">Historique des scores</h2>
+        <div id="quiz-history" class="flex flex-col gap-gutter-xs text-body-sm">
+          <!-- Injecté par JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation inférieure Mobile -->
+    <nav aria-label="Navigation mobile" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-around z-30">
+      <a href="../tableau-de-bord-etudiant/TableauDeBordEtudiant.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span>Accueil</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">quiz</span>
+        <span>Quiz</span>
+      </a>
+      <a href="../annuaire-departements-equipes/AnnuaireDepartementsEquipes.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">groups</span>
+        <span>Communauté</span>
+      </a>
+      <a href="../portail-orientation/PortailOrientation.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary font-title text-label-sm">
+        <span class="material-symbols-outlined text-[22px]">explore</span>
+        <span>Portail</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const storage = {
+        get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
+        set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      };
+
+      const BASE_QUESTIONS = [
+        {
+          q: "Quel est le rôle principal d'un framework en développement web ?",
+          opts: ["Gérer uniquement la base de données", "Faciliter le développement et la maintenance", "Remplacer le navigateur web", "Optimiser uniquement le référencement"],
+          correct: 1,
+          exp: "Un framework fournit une architecture structurée et des composants réutilisables qui accélèrent le développement et facilitent la maintenance."
+        },
+        {
+          q: "Dans une architecture MVC, que représente la couche Modèle (Model) ?",
+          opts: ["L'interface graphique affichée à l'utilisateur", "La gestion des données et de la logique métier", "Le routage des URL HTTP", "La feuille de style CSS"],
+          correct: 1,
+          exp: "Le Modèle gère les données, les règles métier et les interactions avec la base de données."
+        },
+        {
+          q: "Quelle méthode HTTP est recommandée pour créer une nouvelle ressource sur une API REST ?",
+          opts: ["GET", "POST", "DELETE", "HEAD"],
+          correct: 1,
+          exp: "POST est utilisé pour soumettre et créer une nouvelle ressource côté serveur."
+        },
+        {
+          q: "Quel attribut HTML améliore l'accessibilité d'un bouton contenant uniquement une icône ?",
+          opts: ["aria-label", "data-style", "placeholder", "tabindex='-1'"],
+          correct: 0,
+          exp: "aria-label fournit un nom accessible aux lecteurs d'écran lorsqu'aucun texte visible n'est présent."
+        }
+      ];
+
+      // Construire une série complète de 20 questions pour le chapitre
+      const QUESTIONS = Array.from({ length: 20 }, (_, i) => {
+        const base = BASE_QUESTIONS[i % BASE_QUESTIONS.length];
+        return {
+          q: i < 4 ? base.q : `[Notion ${i + 1}] ${base.q}`,
+          opts: base.opts,
+          correct: base.correct,
+          exp: base.exp
+        };
+      });
+
+      let currentIdx = 0;
+      let userAnswers = Array(20).fill(null);
+      let submitted = false;
+      let secondsLeft = 1185;
+
+      const timerEl = document.getElementById("quiz-timer");
+      const timerInterval = setInterval(() => {
+        if (submitted || secondsLeft <= 0) return;
+        secondsLeft--;
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+        const s = String(secondsLeft % 60).padStart(2, "0");
+        timerEl.textContent = `${m}:${s}`;
+      }, 1000);
+
+      function renderQuiz() {
+        const body = document.getElementById("quiz-body");
+        const counter = document.getElementById("quiz-counter");
+        const progress = document.getElementById("quiz-progress");
+        const prevBtn = document.getElementById("quiz-prev");
+        const nextBtn = document.getElementById("quiz-next");
+
+        if (!submitted) {
+          const item = QUESTIONS[currentIdx];
+          counter.textContent = `Question ${currentIdx + 1} / 20`;
+          progress.style.width = `${((currentIdx + 1) / 20) * 100}%`;
+          prevBtn.disabled = currentIdx === 0;
+          nextBtn.querySelector("span").textContent = currentIdx === 19 ? "Valider le quiz" : "Suivant";
+
+          const letters = ["A", "B", "C", "D"];
+          body.innerHTML = `
+            <h2 class="font-title text-title-md text-primary text-balance">${item.q}</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              ${item.opts.map((opt, idx) => {
+                const selected = userAnswers[currentIdx] === idx;
+                return `
+                  <button type="button" data-opt="${idx}" class="quiz-opt text-left p-gutter-md rounded-md border ${selected ? "border-secondary bg-secondary-container" : "border-outline-variant bg-surface-container-low hover:border-primary"} flex items-center gap-gutter-sm">
+                    <span class="w-6 h-6 rounded-full border ${selected ? "bg-secondary text-on-secondary border-secondary" : "border-outline text-primary"} flex items-center justify-center font-title text-label-sm shrink-0">${letters[idx]}</span>
+                    <span class="text-body-md text-on-surface">${opt}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          `;
+          body.querySelectorAll(".quiz-opt").forEach(b => {
+            b.addEventListener("click", () => {
+              userAnswers[currentIdx] = Number(b.dataset.opt);
+              renderQuiz();
+            });
+          });
+        } else {
+          const score = QUESTIONS.reduce((acc, q, idx) => acc + (userAnswers[idx] === q.correct ? 1 : 0), 0);
+          counter.textContent = `Résultat final : ${score} / 20`;
+          progress.style.width = "100%";
+          prevBtn.disabled = true;
+          nextBtn.querySelector("span").textContent = "Recommencer";
+
+          body.innerHTML = `
+            <div class="p-gutter-md rounded-md bg-success-container text-on-success-container flex flex-col gap-1">
+              <span class="font-title text-title-md">Score obtenu : ${score} / 20 (${Math.round((score / 20) * 100)}%)</span>
+              <span class="text-body-sm">Correction détaillée des notions clés ci-dessous.</span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm max-h-64 overflow-y-auto pr-1">
+              ${QUESTIONS.slice(0, 4).map((q, idx) => `
+                <div class="p-gutter-sm rounded-md border border-outline-variant bg-surface-container-low text-body-sm">
+                  <p class="font-semibold text-primary">Q${idx + 1}. ${q.q}</p>
+                  <p class="text-success mt-0.5">Réponse : ${q.opts[q.correct]}</p>
+                  <p class="text-on-surface-variant mt-0.5">${q.exp}</p>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+      }
+
+      function renderHistory() {
+        const hist = storage.get("oria_quiz_history", [
+          { matiere: "Infographie • Ch. 2", score: "16/20", date: "Hier" },
+          { matiere: "Dév. Web • Ch. 1", score: "15/20", date: "03 Déc." }
+        ]);
+        document.getElementById("quiz-history").innerHTML = hist.map(h => `
+          <div class="flex items-center justify-between p-gutter-sm rounded-md bg-surface-container-low">
+            <span class="text-primary font-medium">${h.matiere}</span>
+            <span class="font-title text-primary tabular-nums">${h.score} • ${h.date}</span>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("quiz-prev").addEventListener("click", () => {
+        if (currentIdx > 0) { currentIdx--; renderQuiz(); }
+      });
+
+      document.getElementById("quiz-next").addEventListener("click", () => {
+        if (submitted) {
+          submitted = false;
+          currentIdx = 0;
+          userAnswers = Array(20).fill(null);
+          renderQuiz();
+          return;
+        }
+        if (currentIdx < 19) {
+          currentIdx++;
+          renderQuiz();
+        } else {
+          submitted = true;
+          const score = QUESTIONS.reduce((acc, q, idx) => acc + (userAnswers[idx] === q.correct ? 1 : 0), 0);
+          const hist = storage.get("oria_quiz_history", []);
+          hist.unshift({ matiere: "Dév. Web • Ch. 3", score: `${score}/20`, date: "À l'instant" });
+          storage.set("oria_quiz_history", hist.slice(0, 5));
+          renderHistory();
+          renderQuiz();
+        }
+      });
+
+      renderQuiz();
+      renderHistory();
+    })();
+  </script>
+
+
+</body></html>

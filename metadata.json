@@ -1,0 +1,6 @@
+{
+  "name": "ORIA — IUT de Douala",
+  "description": "Portail officiel d'orientation, espace de révision, générateur de quiz IA & OCR, communautés des 13 départements et paiement sécurisé des quitus pour l'IUT de Douala.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
